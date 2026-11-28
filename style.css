@@ -1,33 +1,34 @@
 :root {
-    --bg-color: #ede2d1;
-    --card-bg: rgba(255, 255, 255, 0.92);
-    --card-border: rgba(180, 83, 9, 0.18);
-    --text-main: #2b2118;
-    --text-muted: #786558;
-    --primary-color: #c2410c;
-    --primary-hover: #9a3412;
-    --secondary-color: rgba(234, 88, 12, 0.12);
+    --bg-color: #1a0f30;
+    --card-bg: rgba(255, 255, 255, 0.94);
+    --card-border: rgba(186, 230, 253, 0.45);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --primary-color: #0284c7;
+    --primary-hover: #0369a1;
+    --secondary-color: rgba(14, 165, 233, 0.12);
     --success-color: #16a34a; 
     --danger-color: #e11d48;
     --warning-color: #d97706;
     --input-bg: #ffffff;
-    --input-text: #2b2118;
+    --input-text: #0f172a;
     --font-family: 'Inter', 'Noto Sans TC', sans-serif;
     --glass-blur: blur(20px);
 }
 
 * {
     box-sizing: border-box;
-    margin: 0;    padding: 0;
+    margin: 0;
+    padding: 0;
 }
 
 html, body {
-    background-color: #ede2d1 !important;
+    background-color: #1a0f30 !important;
     background-image: 
-        radial-gradient(circle at 12% 15%, rgba(217, 119, 6, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(194, 65, 12, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(161, 98, 54, 0.12) 0%, transparent 55%),
-        linear-gradient(145deg, #f8f3eb 0%, #eee3d3 38%, #e4d5c1 72%, #dac7b0 100%) !important;
+        radial-gradient(circle at 18% 12%, rgba(192, 132, 252, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.24) 0%, transparent 52%),
+        radial-gradient(circle at 50% 88%, rgba(224, 242, 254, 0.35) 0%, transparent 60%),
+        linear-gradient(175deg, #1c0e35 0%, #161845 20%, #102350 45%, #163666 70%, #295586 88%, #e0f2fe 100%) !important;
     background-attachment: fixed;
     min-height: 100vh;
     min-height: -webkit-fill-available;
@@ -50,7 +51,8 @@ html, body {
     z-index: 100;
 }
 
-/* Autumn Falling Maple Leaves Animated Background (秋日落楓飄落) */
+/* Winter Falling Snowflakes Animated Background (冬日落雪飄落) */
+.snow-bg,
 .maple-leaves-bg {
     position: fixed;
     top: 0;
@@ -62,34 +64,50 @@ html, body {
     z-index: 1;
 }
 
+.snow-particle,
 .maple-leaf {
     position: absolute;
-    top: -50px;
+    top: -40px;
     line-height: 1;
     pointer-events: none;
     user-select: none;
     will-change: transform, opacity;
-    animation: mapleFall linear infinite;
+    animation: snowFall linear infinite;
 }
 
-@keyframes mapleFall {
+@keyframes snowFall {
     0% {
-        transform: translateY(0) translateX(0) rotate(0deg) rotateY(0deg) scale(var(--leaf-scale, 1));
+        transform: translateY(0) translateX(0) rotate(0deg) scale(var(--snow-scale, 1));
         opacity: 0;
     }
     10% {
-        opacity: var(--leaf-max-op, 0.65);
+        opacity: var(--snow-max-op, 0.85);
     }
     85% {
-        opacity: var(--leaf-max-op, 0.65);
+        opacity: var(--snow-max-op, 0.85);
     }
     100% {
-        transform: translateY(105vh) translateX(var(--leaf-drift, 60px)) rotate(var(--leaf-rot, 360deg)) rotateY(var(--leaf-flip, 180deg)) scale(var(--leaf-scale, 1));
+        transform: translateY(105vh) translateX(var(--snow-drift, 50px)) rotate(var(--snow-rot, 180deg)) scale(var(--snow-scale, 1));
         opacity: 0;
     }
 }
 
+/* Winter Snowy Ground at screen bottom (冬日波浪積雪地面) */
+.snow-ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 72px;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23bae6fd' fill-opacity='0.45' d='M0,50 C180,85 360,20 540,65 C720,105 900,35 1080,70 C1240,100 1360,40 1440,60 L1440,120 L0,120 Z'%3E%3C/path%3E%3Cpath fill='%23e0f2fe' fill-opacity='0.75' d='M0,65 C160,30 340,85 520,50 C700,15 880,75 1060,40 C1240,10 1360,60 1440,70 L1440,120 L0,120 Z'%3E%3C/path%3E%3Cpath fill='%23ffffff' fill-opacity='0.96' d='M0,82 C140,55 300,95 480,75 C660,50 840,90 1020,70 C1200,45 1340,80 1440,85 L1440,120 L0,120 Z'%3E%3C/path%3E%3C/svg%3E") bottom center no-repeat;
+    background-size: 100% 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .snow-bg,
     .maple-leaves-bg {
         display: none !important;
     }
@@ -126,23 +144,23 @@ html, body {
     font-size: 2.5rem;
     font-weight: 800;
     margin-bottom: 1.5rem;
-    color: #9a3412;
-    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8), 0 2px 8px rgba(154, 52, 18, 0.12);
+    color: #f8fafc;
+    text-shadow: 0 2px 10px rgba(14, 165, 233, 0.55), 0 0 24px rgba(56, 189, 248, 0.4);
 }
 
 #btn-admin-auth {
-    background: rgba(255, 255, 255, 0.9) !important;
-    border: 1.5px solid rgba(180, 83, 9, 0.28) !important;
-    color: #9a3412 !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.35) !important;
+    color: #0369a1 !important;
     font-weight: 800 !important;
-    box-shadow: 0 2px 6px rgba(120, 53, 15, 0.08);
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.12);
 }
 
 #btn-admin-auth:hover {
     background: #ffffff !important;
-    border-color: #ea580c !important;
-    color: #ea580c !important;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+    border-color: #0284c7 !important;
+    color: #0284c7 !important;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
 }
 
 .tabs {
@@ -152,30 +170,30 @@ html, body {
 }
 
 .tab-btn {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1.5px solid rgba(180, 83, 9, 0.22);
-    color: #5c4a3e;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(186, 230, 253, 0.7);
+    color: #1e3a8a;
     padding: 0.75rem 1.5rem;
     border-radius: 10px;
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 6px rgba(120, 53, 15, 0.06);
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
 }
 
 .tab-btn:hover {
     background: #ffffff;
-    color: #ea580c;
-    border-color: #ea580c;
-    box-shadow: 0 4px 10px rgba(194, 65, 12, 0.15);
+    color: #0284c7;
+    border-color: #38bdf8;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
 }
 
 .tab-btn.active {
-    background: linear-gradient(135deg, #ea580c, #c2410c);
+    background: linear-gradient(135deg, #0284c7, #1e40af);
     color: #ffffff;
-    border-color: #c2410c;
-    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
+    border-color: #0369a1;
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45);
 }
 
 /* Content Area */
@@ -194,25 +212,25 @@ html, body {
 }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid rgba(180, 83, 9, 0.16);
+    border: 1px solid rgba(186, 230, 253, 0.5);
     border-radius: 16px;
     padding: 2rem;
-    box-shadow: 0 10px 32px rgba(120, 53, 15, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
-    color: #332722;
+    box-shadow: 0 10px 32px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(14, 165, 233, 0.06);
+    color: #0f172a;
 }
 
 .glass-card h2 {
     margin-bottom: 0.5rem;
     font-size: 1.5rem;
-    color: #9a3412;
+    color: #0369a1;
     font-weight: 800;
 }
 
 .subtitle {
-    color: #786558;
+    color: #64748b;
     margin-bottom: 2rem;
 }
 
@@ -903,8 +921,8 @@ button {
 
 /* Boss Category Selection Styles */
 .boss-category-card {
-    background: #f6f0e6;
-    border: 1.5px solid #e4d5c1;
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
     border-radius: 14px;
     padding: 1.15rem 1rem;
     cursor: pointer;
@@ -914,13 +932,13 @@ button {
     justify-content: space-between;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(120, 53, 15, 0.05);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
 }
 .boss-category-card:hover {
     transform: translateY(-4px);
-    border-color: #ea580c;
-    box-shadow: 0 8px 24px rgba(234, 88, 12, 0.16);
-    background: #fff8ee;
+    border-color: #38bdf8;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2);
+    background: #f0f9ff;
 }
 .boss-badge-count {
     display: inline-flex;
@@ -945,9 +963,9 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    background: rgba(234, 88, 12, 0.1);
-    border: 1.5px solid var(--primary-color);
-    color: var(--primary-color);
+    background: rgba(14, 165, 233, 0.12);
+    border: 1.5px solid #7dd3fc;
+    color: #0284c7;
     padding: 0.45rem 1rem;
     border-radius: 8px;
     font-size: 0.92rem;
@@ -956,7 +974,7 @@ button {
     transition: all 0.2s;
 }
 .btn-back-boss:hover {
-    background: rgba(234, 88, 12, 0.2);
+    background: rgba(14, 165, 233, 0.22);
     border-color: var(--primary-hover);
     color: var(--primary-hover);
 }
@@ -3133,13 +3151,13 @@ button {
 
 .survey-matrix-table th.col-weekend,
 .survey-matrix-table td.col-weekend {
-    background-color: #fffaf5;
+    background-color: #f5f3ff;
     border: 1px solid #cbd5e1 !important;
 }
 
 .survey-matrix-table thead th.col-weekend {
-    background-color: #ffedd5 !important;
-    color: #c2410c !important;
+    background-color: #ede9fe !important;
+    color: #6d28d9 !important;
     border: 1px solid #cbd5e1 !important;
 }
 
@@ -4363,8 +4381,8 @@ button {
 }
 
 .confirmed-report-table thead tr.report-header-dates th.col-weekend {
-    background: #ffedd5 !important;
-    color: #c2410c !important;
+    background: #ede9fe !important;
+    color: #6d28d9 !important;
 }
 
 .confirmed-report-table thead tr.report-header-teams th {
@@ -4534,8 +4552,8 @@ button {
 }
 
 .confirmed-report-table thead tr.report-header-squads th.col-squad-sub-header {
-    background: #fff7ed;
-    color: #c2410c;
+    background: #f0f9ff;
+    color: #0284c7;
     font-weight: 900;
     font-size: 0.78rem;
     padding: 0.22rem 2px;
@@ -4760,8 +4778,8 @@ button {
     font-weight: 900;
 }
 .smart-matrix-date-weekend {
-    background: #fff7ed !important;
-    color: #c2410c !important;
+    background: #ede9fe !important;
+    color: #6d28d9 !important;
 }
 
 /* Schedule Slot Time Dropdown in Date Header */
@@ -5593,10 +5611,10 @@ button {
     justify-content: center;
     gap: 7px;
     background: #ffffff;
-    border: 2px solid #fdba74;
+    border: 2px solid #bae6fd;
     border-radius: 9999px;
     padding: 7px 14px 7px 11px;
-    box-shadow: 0 8px 24px rgba(234, 88, 12, 0.2);
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22);
     cursor: pointer;
     outline: none;
     -webkit-appearance: none;
@@ -5613,8 +5631,8 @@ button {
 
 .global-heart-btn:hover {
     transform: translateY(-2px) scale(1.05);
-    border-color: #ea580c;
-    box-shadow: 0 12px 28px rgba(234, 88, 12, 0.32);
+    border-color: #0284c7;
+    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.38);
 }
 
 .global-heart-btn:active {
@@ -5632,12 +5650,12 @@ button {
 }
 
 .heart-icon-anim {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 2px 4px rgba(234, 88, 12, 0.3));
+    filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.35));
     transition: transform 0.15s ease;
     font-family: -apple-system, BlinkMacSystemFont, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -5645,13 +5663,13 @@ button {
 }
 
 .global-heart-btn:hover .heart-icon-anim {
-    transform: scale(1.15);
+    transform: scale(1.18) rotate(-6deg);
 }
 
 .heart-counter-text {
     font-size: 0.92rem;
     font-weight: 900;
-    color: #c2410c;
+    color: #0284c7;
     letter-spacing: 0.3px;
     font-variant-numeric: tabular-nums;
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans TC", sans-serif;
@@ -5665,8 +5683,8 @@ button {
     pointer-events: none;
     font-weight: 900;
     font-size: 0.95rem;
-    color: #c2410c;
-    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.9), 0 0 10px rgba(234, 88, 12, 0.4);
+    color: #0284c7;
+    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95), 0 0 12px rgba(56, 189, 248, 0.55);
     animation: heartFloatAnim 0.75s ease-out forwards;
     white-space: nowrap;
     z-index: 10000;
@@ -5697,9 +5715,9 @@ button {
     right: 0;
     width: 260px;
     background: #ffffff;
-    border: 2px solid #fed7aa;
+    border: 2px solid #bae6fd;
     border-radius: 14px;
-    box-shadow: 0 12px 36px rgba(180, 83, 9, 0.16), 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 12px 36px rgba(14, 165, 233, 0.18), 0 2px 8px rgba(0, 0, 0, 0.05);
     padding: 0.65rem 0.85rem;
     box-sizing: border-box;
     animation: bubblePopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -5717,8 +5735,8 @@ button {
     width: 12px;
     height: 12px;
     background: #ffffff;
-    border-right: 2px solid #fed7aa;
-    border-bottom: 2px solid #fed7aa;
+    border-right: 2px solid #bae6fd;
+    border-bottom: 2px solid #bae6fd;
     transform: rotate(45deg);
 }
 

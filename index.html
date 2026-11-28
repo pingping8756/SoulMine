@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🍁 SoulMine 組隊系統 🍂</title>
+    <title>❄️ SoulMine 組隊系統 ⛄</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
-    <link rel="stylesheet" href="style.css?v=338">
+    <link rel="stylesheet" href="style.css?v=345">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Flatpickr CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -18,8 +18,9 @@
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-    <!-- Autumn Falling Maple Leaves Animated Background -->
-    <div id="maple-leaves-bg" class="maple-leaves-bg" aria-hidden="true"></div>
+    <!-- Winter Falling Snowflakes & Snowy Ground Background -->
+    <div id="snow-bg" class="snow-bg" aria-hidden="true"></div>
+    <div id="snow-ground" class="snow-ground" aria-hidden="true"></div>
 
 
     <!-- Join Raid Modal (Character Card Picker) -->
@@ -723,7 +724,7 @@
     <div class="app-container" id="main-app">
         <header class="app-header">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem;">
-                <h1 style="margin: 0; font-size: clamp(1.4rem, 4vw, 2.2rem);">🍁 SoulMine 揪團佈告欄 🍂</h1>
+                <h1 style="margin: 0; font-size: clamp(1.4rem, 4vw, 2.2rem);">❄️ SoulMine 揪團佈告欄 ⛄</h1>
                 <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                     <button id="btn-user-session-status" class="btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.9rem; border-radius: 20px; border: 1.5px solid #3b82f6; background: #eff6ff; color: #2563eb; cursor: pointer; font-weight: 800; transition: all 0.2s;" title="登入或建立帳號以發起出團隊伍">
                         登入
@@ -928,10 +929,10 @@
             <!-- Tab 2: Confirmed Raids -->
             <section id="tab-status" class="tab-content">
                 <!-- 1. 當週已確認出團名單明細 表格 (直接融合在出團看板頂部) -->
-                <div class="glass-card" style="margin-bottom: 1.5rem; background: #f6f0e6; border: 1.5px solid #e4d5c1; padding: 1.1rem 0.65rem;">
+                <div class="glass-card" style="margin-bottom: 1.5rem; background: rgba(255, 255, 255, 0.94); border: 1.5px solid #bae6fd; padding: 1.1rem 0.65rem; box-shadow: 0 4px 20px rgba(14, 165, 233, 0.08);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 0.6rem;">
                         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 900; color: #9a3412; display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; flex-shrink: 0;">
+                            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; flex-shrink: 0;">
                                 <span>📊 當週已確認出團名單明細</span>
                             </h2>
                             <!-- 藍色週次選擇：本週班表 / 歷史紀錄 雙按鈕切換 + 日期區間下拉 -->
@@ -954,7 +955,7 @@
                         </button>
                     </div>
                     <!-- Table Body (無備註那行) -->
-                    <div id="confirmed-report-table-container" class="survey-matrix-wrapper" style="overflow-x: auto; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
+                    <div id="confirmed-report-table-container" class="survey-matrix-wrapper" style="overflow-x: auto; border: 1.5px solid #bae6fd; border-radius: 8px; background: #ffffff;">
                         <!-- Dynamically populated Matrix Table via JS -->
                     </div>
                 </div>
@@ -1079,13 +1080,13 @@
         <div id="heart-speech-bubble" class="heart-speech-bubble" style="display: none;">
             <button type="button" id="btn-close-heart-bubble" class="bubble-close-btn" style="position: absolute; top: 4px; right: 7px;">&times;</button>
             <div id="bubble-text" class="bubble-body" style="padding-right: 12px;">
-                今天打王一定順利出大寶、人人有箱子！
+                ❄️ 願今天打王滿載而歸、人人出大寶！
             </div>
         </div>
 
-        <!-- Maple Leaf Interactive Button (秋日楓葉加持按鈕) -->
-        <button type="button" id="btn-global-heart" class="global-heart-btn" title="點擊楓葉加持！" aria-label="點擊楓葉加持">
-            <span class="heart-icon-anim">🍁</span>
+        <!-- Winter Snowman Interactive Button (冬日雪人祈福按鈕) -->
+        <button type="button" id="btn-global-heart" class="global-heart-btn" title="點擊小雪人加持！" aria-label="點擊小雪人加持">
+            <span class="heart-icon-anim">⛄</span>
             <span id="global-heart-counter" class="heart-counter-text">0</span>
         </button>
     </div>
@@ -1093,6 +1094,6 @@
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="app.js?v=338" defer></script>
+    <script src="app.js?v=345" defer></script>
 </body>
 </html>

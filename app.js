@@ -213,7 +213,7 @@ function getHighContrastJobColor(job) {
 }
 
 // --- Character Roster (Ordered by 力職 ➔ 敏職 ➔ 法職) ---
-const CURRENT_ROSTER_VERSION = 8;
+const CURRENT_ROSTER_VERSION = 11;
 const DEFAULT_CHARACTER_ROSTER = [
     // --- 力職 (火 ➔ 聖 ➔ 英) ---
     { id: "Eric", job: "火", level: 180, category: "力職" },
@@ -223,24 +223,23 @@ const DEFAULT_CHARACTER_ROSTER = [
     { id: "大鎖", job: "火", level: 165, category: "力職" },
     { id: "Ohni", job: "火", level: 163, category: "力職" },
     { id: "長吉毛毛娃", job: "火", level: 158, category: "力職" },
-    { id: "汪德", job: "火", level: 147, category: "力職" },
+    { id: "Underwor", job: "火", level: 150, category: "力職" },
+    { id: "Wonder", job: "火", level: 149, category: "力職" },
     { id: "漢堡王", job: "火", level: 145, category: "力職" },
     { id: "Covernat", job: "火", level: 190, category: "力職", hasMaple20: true },
     { id: "賴打", job: "火", level: 160, category: "力職", hasMaple20: true },
     { id: "小茵", job: "聖", level: 164, category: "力職", hasMaple20: true },
-    { id: "殷殷", job: "聖", level: 164, category: "力職", hasMaple20: true },
     { id: "照燒雞腿", job: "聖", level: 178, category: "力職", hasMaple20: true },
-    { id: "雞腿", job: "聖", level: 178, category: "力職", hasMaple20: true },
     { id: "阿翔", job: "聖", level: 151, category: "力職" },
     { id: "小皮", job: "聖", level: 140, category: "力職" },
     { id: "Underwor", job: "英", level: 182, category: "力職", hasMaple20: true },
     { id: "Eric", job: "英", level: 168, category: "力職" },
-    { id: "毛毛蟲", job: "英", level: 152, category: "力職" },
+    { id: "毛毛蟲", job: "英", level: 155, category: "力職" },
 
     // --- 敏職 (弩/弓 ➔ 刀/鏢 ➔ 槍/拳) ---
     { id: "IE", job: "弩", level: 175, category: "敏職", hasMaple20: true },
     { id: "毛毛蟲", job: "弩", level: 170, category: "敏職", hasMaple20: true },
-    { id: "蟲", job: "弩", level: 170, category: "敏職", hasMaple20: true },
+    { id: "任任", job: "弩", level: 150, category: "敏職", hasMaple20: true },
     { id: "Dana", job: "弩", level: 170, category: "敏職", hasMaple20: true },
     { id: "本色", job: "弩", level: 165, category: "敏職", hasMaple20: true },
     { id: "Steve", job: "弩", level: 166, category: "敏職" },
@@ -251,6 +250,8 @@ const DEFAULT_CHARACTER_ROSTER = [
     { id: "Lumi", job: "弓", level: 138, category: "敏職" },
     { id: "阿仁", job: "刀", level: 183, category: "敏職", hasMaple20: true },
     { id: "柚子", job: "刀", level: 180, category: "敏職", hasMaple20: true },
+    { id: "Wonder", job: "刀", level: 131, category: "敏職" },
+    { id: "小弟", job: "刀", level: 168, category: "敏職" },
     { id: "John", job: "刀", level: 170, category: "敏職" },
     { id: "Bagel", job: "刀", level: 163, category: "敏職" },
     { id: "derder", job: "刀", level: 151, category: "敏職" },
@@ -263,10 +264,11 @@ const DEFAULT_CHARACTER_ROSTER = [
     { id: "阿翔", job: "鏢", level: 154, category: "敏職" },
     { id: "Bagel", job: "鏢", level: 121, category: "敏職" },
     { id: "derder", job: "鏢", level: 118, category: "敏職" },
-    { id: "汪德", job: "槍", level: 170, category: "敏職" },
+    { id: "Wonder", job: "槍", level: 173, category: "敏職" },
     { id: "沁悸", job: "槍", level: 150, category: "敏職", hasMaple20: true },
+    { id: "Underwor", job: "拳", level: 177, category: "敏職" },
     { id: "阿翔", job: "拳", level: 170, category: "敏職" },
-    { id: "阿仁", job: "拳", level: 167, category: "敏職" },
+    { id: "阿仁", job: "拳", level: 169, category: "敏職" },
     { id: "Tim", job: "拳", level: 167, category: "敏職" },
     { id: "小皮", job: "拳", level: 140, category: "敏職" },
 
@@ -277,7 +279,6 @@ const DEFAULT_CHARACTER_ROSTER = [
     { id: "Tim", job: "毒", level: 132, category: "法職" },
     { id: "Eric", job: "冰", level: 169, category: "法職" },
     { id: "CC", job: "冰", level: 167, category: "法職", hasMaple20: true },
-    { id: "冰的", job: "冰", level: 165, category: "法職", hasMaple20: true },
     { id: "冰冰", job: "冰", level: 165, category: "法職", hasMaple20: true },
     { id: "小龜", job: "主", level: 181, category: "法職", hasMaple20: true },
     { id: "本色", job: "主", level: 155, category: "法職", hasMaple20: true },
@@ -298,8 +299,9 @@ let CHARACTER_ROSTER = DEFAULT_CHARACTER_ROSTER.map(c => ({ ...c }));
 // --- Member Character Alias / Binding Configuration (問卷填寫名稱 ➔ 綁定角色 ID) ---
 let MEMBER_NAME_ALIASES = {
     'Steve': ['Steve'],
-    'WonderW': ['WonderW', '汪德'],
-    '汪德': ['WonderW', '汪德'],
+    'Wonder': ['Wonder', 'WonderW', '汪德'],
+    'WonderW': ['Wonder', 'WonderW', '汪德'],
+    '汪德': ['Wonder', 'WonderW', '汪德'],
     'Bagel': ['Bagel', 'Bagle', 'BagelPray'],
     'Bagle': ['Bagel', 'Bagle', 'BagelPray'],
     'BagelPray': ['Bagel', 'Bagle', 'BagelPray'],
@@ -318,14 +320,63 @@ let MEMBER_NAME_ALIASES = {
     'BBG': ['BBG', 'bbg'],
     '毛毛蟲': ['毛毛蟲', '蟲'],
     '蟲': ['毛毛蟲', '蟲'],
-    '小茵': ['小茵', '殷殷', '花顏英英'],
-    '殷殷': ['小茵', '殷殷', '花顏英英'],
-    '花顏英英': ['小茵', '殷殷', '花顏英英'],
+    '小茵': ['小茵', '殷殷', '花顏英英', '殷殷 (龜)'],
+    '殷殷': ['小茵', '殷殷', '花顏英英', '殷殷 (龜)'],
+    '殷殷 (龜)': ['小茵', '殷殷', '花顏英英', '殷殷 (龜)'],
+    '花顏英英': ['小茵', '殷殷', '花顏英英', '殷殷 (龜)'],
     '照燒雞腿': ['照燒雞腿', '雞腿'],
     '雞腿': ['照燒雞腿', '雞腿'],
-    '冰的': ['冰的', '冰冰'],
-    '冰冰': ['冰的', '冰冰']
+    '冰冰': ['冰冰', '冰的'],
+    '冰的': ['冰冰', '冰的'],
+    '小弟': ['小弟', '小弟飛刀'],
+    '小弟飛刀': ['小弟', '小弟飛刀'],
+    '阿仁': ['阿仁', '阿純'],
+    '阿純': ['阿仁', '阿純'],
+    'Underwor': ['Underwor', 'Under'],
+    'Under': ['Underwor', 'Under']
 };
+
+function isSameMemberOrAlias(name1, name2) {
+    if (!name1 || !name2) return false;
+    const n1 = String(name1).trim().toLowerCase();
+    const n2 = String(name2).trim().toLowerCase();
+    if (n1 === n2) return true;
+    if (typeof MEMBER_NAME_ALIASES === 'object' && MEMBER_NAME_ALIASES) {
+        for (const [key, list] of Object.entries(MEMBER_NAME_ALIASES)) {
+            const keyLower = String(key || '').toLowerCase();
+            const arr = Array.isArray(list) ? list : (typeof list === 'string' ? [list] : []);
+            const allLower = [keyLower, ...arr.map(a => String(a || '').toLowerCase())];
+            if (allLower.includes(n1) && allLower.includes(n2)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function findRosterCharacter(name, job) {
+    if (!name) return null;
+    const n = String(name).trim();
+    const normJob = typeof normalizeJobName === 'function' ? normalizeJobName(job) : job;
+    const roster = typeof CHARACTER_ROSTER !== 'undefined' ? CHARACTER_ROSTER : [];
+    // 1. Direct match
+    let found = roster.find(c => c && c.id && c.id.trim().toLowerCase() === n.toLowerCase() && (!normJob || c.job === normJob));
+    if (found) return found;
+    // 2. Alias match
+    found = roster.find(c => c && c.id && isSameMemberOrAlias(c.id, n) && (!normJob || c.job === normJob));
+    if (found) return found;
+    // 3. Match stripping parentheses (e.g. "殷殷 (龜)" -> "殷殷", "Eric (Under)" -> "Eric")
+    const baseName = n.replace(/\s*\(.*?\)/g, '').trim();
+    if (baseName && baseName !== n) {
+        found = roster.find(c => c && c.id && (c.id.trim().toLowerCase() === baseName.toLowerCase() || isSameMemberOrAlias(c.id, baseName)) && (!normJob || c.job === normJob));
+        if (found) return found;
+    }
+    // 4. Without job restriction
+    if (!normJob) {
+        return roster.find(c => c && c.id && (c.id.trim().toLowerCase() === n.toLowerCase() || isSameMemberOrAlias(c.id, n) || (baseName && isSameMemberOrAlias(c.id, baseName))));
+    }
+    return null;
+}
 
 function bindMemberAlias(surveyName, charId) {
     if (!surveyName || !charId) return;
@@ -1071,7 +1122,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setupChangelogForm();
             setupChangelogEditModal();
             setupGlobalHeartWidget();
-            initMapleLeaves();
+            initSnowfall();
             updateUI();
         } catch (e) {
             console.error("FATAL ERROR IN INITAPP:", e);
@@ -3019,7 +3070,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (isFilled) {
             const jobColor = getHighContrastJobColor(s.job);
-            const charMatch = (CHARACTER_ROSTER || []).find(c => c && c.id.toLowerCase() === (s.name || '').toLowerCase() && (!s.job || c.job === s.job));
+            const charMatch = findRosterCharacter(s.name, s.job);
             const hasMaple20 = !!(charMatch && (charMatch.hasMaple20 || charMatch.maple20));
             return `
                 <div class="predraft-slot-box filled ${hasMaple20 ? 'has-maple20' : ''}">
@@ -3843,7 +3894,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </select>
                 `;
 
-                const charMatch = isFilled ? (CHARACTER_ROSTER || []).find(c => c && c.id.toLowerCase() === (s.name || '').toLowerCase() && (!s.job || c.job === s.job)) : null;
+                const charMatch = isFilled ? findRosterCharacter(s.name, s.job) : null;
                 const hasMaple20 = !!(charMatch && (charMatch.hasMaple20 || charMatch.maple20));
                 const item = document.createElement('div');
                 item.className = `create-slot-box ${isFilled ? 'filled' : 'empty'} ${isActive ? 'active' : ''} ${hasMaple20 ? 'has-maple20' : ''}`;
@@ -5493,9 +5544,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                         <div>
                             <h2 style="margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-                                <span style="color: #9a3412; font-weight: 900;">📋 突襲王專區</span>
-                                <span style="font-size: 0.88rem; color: #c2410c; font-weight: 700; background: #fff7ed; border: 1.5px solid #fed7aa; padding: 0.2rem 0.65rem; border-radius: 16px;">(共 ${allActiveRaids.length} 組待組隊伍)</span>
-                                <button type="button" onclick="window.selectBossCategory('ALL')" class="btn-secondary" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 8px; border: 1.5px solid var(--primary-color); background: rgba(234, 88, 12, 0.1); color: var(--primary-color); font-weight: 700; cursor: pointer;" title="直接查看所有 Boss 的待組隊伍">
+                                <span style="color: #0369a1; font-weight: 900;">📋 突襲王專區</span>
+                                <span style="font-size: 0.88rem; color: #0284c7; font-weight: 700; background: #f0f9ff; border: 1.5px solid #bae6fd; padding: 0.2rem 0.65rem; border-radius: 16px;">(共 ${allActiveRaids.length} 組待組隊伍)</span>
+                                <button type="button" onclick="window.selectBossCategory('ALL')" class="btn-secondary" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 8px; border: 1.5px solid #7dd3fc; background: rgba(14, 165, 233, 0.12); color: #0284c7; font-weight: 700; cursor: pointer;" title="直接查看所有 Boss 的待組隊伍">
                                     👀 查看全部待組隊伍 (${allActiveRaids.length})
                                 </button>
                             </h2>
@@ -5540,9 +5591,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 let upcomingHtml = '';
                 if (activeCount > 0 && activeBossRaids[0].time) {
                     upcomingHtml = `
-                        <div style="margin-top: 0.65rem; background: #fff7ed; padding: 0.45rem 0.65rem; border-radius: 8px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #fed7aa; gap: 0.3rem;">
-                            <span style="color: #9a3412; font-weight: 700; white-space: nowrap;">最近：</span>
-                            <strong style="color: #c2410c; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${activeBossRaids[0].time}</strong>
+                        <div style="margin-top: 0.65rem; background: #f0f9ff; padding: 0.45rem 0.65rem; border-radius: 8px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #bae6fd; gap: 0.3rem;">
+                            <span style="color: #0369a1; font-weight: 700; white-space: nowrap;">最近：</span>
+                            <strong style="color: #0284c7; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${activeBossRaids[0].time}</strong>
                         </div>
                     `;
                 }
@@ -5553,7 +5604,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div style="display: flex; align-items: center; gap: 0.65rem;">
                                 <span style="font-size: 2rem; line-height: 1;">${b.icon}</span>
                                 <div>
-                                    <h3 style="margin: 0; font-size: 1.25rem; color: #2b2118; font-weight: 800; white-space: nowrap;">${b.name}</h3>
+                                    <h3 style="margin: 0; font-size: 1.25rem; color: #0f172a; font-weight: 800; white-space: nowrap;">${b.name}</h3>
                                 </div>
                             </div>
                         </div>
@@ -5562,8 +5613,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         ${upcomingHtml}
                     </div>
-                    <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end; align-items: center; border-top: 1.5px solid #f3e8dc; padding-top: 0.7rem;">
-                        <button type="button" onclick="event.stopPropagation(); window.selectBossCategory('${escapeHtml(b.name)}')" style="background: none; border: none; color: #c2410c; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0;">
+                    <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end; align-items: center; border-top: 1.5px solid #e0f2fe; padding-top: 0.7rem;">
+                        <button type="button" onclick="event.stopPropagation(); window.selectBossCategory('${escapeHtml(b.name)}')" style="background: none; border: none; color: #0284c7; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0;">
                             進入查看隊伍 ➔
                         </button>
                     </div>
@@ -5605,10 +5656,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             </button>
                             <div style="display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0;">
                                 <span style="font-size: 1.5rem; line-height: 1;">${currentBossInfo.icon}</span>
-                                <h2 style="margin: 0; font-size: 1.3rem; color: #9a3412; font-weight: 900; white-space: nowrap;">
+                                <h2 style="margin: 0; font-size: 1.3rem; color: #0369a1; font-weight: 900; white-space: nowrap;">
                                     【${currentBossInfo.name}】待組隊伍
                                 </h2>
-                                <span style="background: #fff7ed; color: #c2410c; border: 1.5px solid #fed7aa; padding: 0.15rem 0.55rem; border-radius: 14px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;">
+                                <span style="background: #f0f9ff; color: #0284c7; border: 1.5px solid #bae6fd; padding: 0.15rem 0.55rem; border-radius: 14px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;">
                                     ${countBadge}
                                 </span>
                             </div>
@@ -5633,10 +5684,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (activeRaids.length === 0 && expiredRaids.length === 0) {
             container.innerHTML = `
-                <div style="width: 100%; box-sizing: border-box; text-align: center; padding: 3.5rem 1.5rem; background: #f6f0e6; border-radius: 14px; border: 1.5px dashed #d5c4af;">
+                <div style="width: 100%; box-sizing: border-box; text-align: center; padding: 3.5rem 1.5rem; background: #f0f9ff; border-radius: 14px; border: 1.5px dashed #bae6fd;">
                     <div style="font-size: 3.5rem; margin-bottom: 0.8rem;">${currentBossInfo.icon}</div>
-                    <h3 style="color: #9a3412; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的待組隊伍</h3>
-                    <p style="color: #786558; font-size: 0.95rem; margin-bottom: 1.5rem;">想發起挑戰嗎？歡迎點擊下方按鈕立即建立新出團！</p>
+                    <h3 style="color: #0369a1; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的待組隊伍</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;">想發起挑戰嗎？歡迎點擊下方按鈕立即建立新出團！</p>
                     <div style="display: flex; gap: 0.6rem; align-items: center; justify-content: center; flex-wrap: wrap;">
                         ${getCreateLoginButtonHtml()}
                         <button onclick="openCreateModalForBoss('${currentBossInfo.name}')" class="btn-primary" style="font-size: 1rem; padding: 0.65rem 1.6rem; background: var(--success-color); border: none; border-radius: 8px; color: #111; font-weight: 700; cursor: pointer;">
@@ -5654,14 +5705,14 @@ document.addEventListener('DOMContentLoaded', () => {
             emptyBanner.style.boxSizing = 'border-box';
             emptyBanner.style.textAlign = 'center';
             emptyBanner.style.padding = '2.5rem 1.5rem';
-            emptyBanner.style.background = '#f6f0e6';
+            emptyBanner.style.background = '#f0f9ff';
             emptyBanner.style.borderRadius = '14px';
-            emptyBanner.style.border = '1.5px dashed #d5c4af';
+            emptyBanner.style.border = '1.5px dashed #bae6fd';
             emptyBanner.style.marginBottom = '0.5rem';
             emptyBanner.innerHTML = `
                 <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">${currentBossInfo.icon}</div>
-                <h3 style="color: #9a3412; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的有效待組隊伍</h3>
-                <p style="color: #786558; font-size: 0.95rem; margin-bottom: 1.2rem;">下方僅有過期流團紀錄，歡迎立即建立新出團！</p>
+                <h3 style="color: #0369a1; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的有效待組隊伍</h3>
+                <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.2rem;">下方僅有過期流團紀錄，歡迎立即建立新出團！</p>
                 <div style="display: flex; gap: 0.6rem; align-items: center; justify-content: center; flex-wrap: wrap;">
                     ${getCreateLoginButtonHtml()}
                     <button onclick="openCreateModalForBoss('${currentBossInfo.name}')" class="btn-primary" style="font-size: 1rem; padding: 0.65rem 1.6rem; background: var(--success-color); border: none; border-radius: 8px; color: #111; font-weight: 700; cursor: pointer;">
@@ -5701,7 +5752,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const isActuallyCreator = Boolean(m.name && displayCreator && String(m.name).toLowerCase() === String(displayCreator).toLowerCase());
                     const mNormJob = normalizeJobName(m.job);
                     const mName = String(m.name || '').trim();
-                    const charMatch = (typeof CHARACTER_ROSTER !== 'undefined' ? CHARACTER_ROSTER : []).find(c => c && c.id && c.id.trim().toLowerCase() === mName.toLowerCase() && (!mNormJob || c.job === mNormJob));
+                    const charMatch = findRosterCharacter(mName, mNormJob);
                     const hasMaple20 = !!(m.hasMaple20 || (charMatch && (charMatch.hasMaple20 || charMatch.maple20)));
                     if (isExpired) {
                         return `
@@ -5742,9 +5793,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const slotRoleText = cleanSlotRole ? ` - ${cleanSlotRole}` : '';
                     return `
                         <div onclick="openJoinModal('${raid.id}', ${slotIdx})" 
-                             style="cursor: pointer; border: 1.5px dashed #ea580c; background: #fff7ed; padding: 0.38rem 0.4rem; border-radius: 6px; font-size: 0.78rem; color: #c2410c; text-align: center; font-weight: 700; transition: all 0.2s; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;" 
-                             onmouseover="this.style.background='#ffedd5'" 
-                             onmouseout="this.style.background='#fff7ed'" 
+                             style="cursor: pointer; border: 1.5px dashed #38bdf8; background: #f0f9ff; padding: 0.38rem 0.4rem; border-radius: 6px; font-size: 0.78rem; color: #0284c7; text-align: center; font-weight: 700; transition: all 0.2s; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;" 
+                             onmouseover="this.style.background='#e0f2fe'" 
+                             onmouseout="this.style.background='#f0f9ff'" 
                              title="點擊報名此位置 (第 ${slotNum} 位${slotRoleText})">
                             <div>➕ 點擊報名 (第 ${slotNum} 位)</div>
                             ${cleanSlotRole ? `<span class="member-role-badge ${roleInfo.cssClass}" style="font-size: 0.68rem; padding: 0.06rem 0.35rem; border-radius: 4px; display: inline-block;">${escapeHtml(cleanSlotRole)}</span>` : ''}
@@ -5763,11 +5814,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 slotsHtml = `
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.5rem; margin-bottom: 0.45rem;">
                         <div>
-                            <div style="color: ${isExpired ? '#94a3b8' : '#9a3412'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#fed7aa'}; padding-bottom: 0.15rem;">A 隊</div>
+                            <div style="color: ${isExpired ? '#94a3b8' : '#0369a1'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#bae6fd'}; padding-bottom: 0.15rem;">A 隊</div>
                             <div style="display: flex; flex-direction: column; gap: 0.22rem;">${team1Html}</div>
                         </div>
                         <div>
-                            <div style="color: ${isExpired ? '#94a3b8' : '#9a3412'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#fed7aa'}; padding-bottom: 0.15rem;">B 隊</div>
+                            <div style="color: ${isExpired ? '#94a3b8' : '#0369a1'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#bae6fd'}; padding-bottom: 0.15rem;">B 隊</div>
                             <div style="display: flex; flex-direction: column; gap: 0.22rem;">${team2Html}</div>
                         </div>
                     </div>
@@ -5820,9 +5871,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.opacity = '0.78';
                 card.style.filter = 'grayscale(35%)';
             } else {
-                card.style.background = '#f6f0e6';
-                card.style.border = '1.5px solid #e4d5c1';
-                card.style.boxShadow = '0 4px 14px rgba(120, 53, 15, 0.06)';
+                card.style.background = '#ffffff';
+                card.style.border = '1.5px solid #bae6fd';
+                card.style.boxShadow = '0 4px 14px rgba(2, 132, 199, 0.08)';
             }
 
             const bossTitleName = normalizeBossName(raid.boss);
@@ -5835,9 +5886,9 @@ document.addEventListener('DOMContentLoaded', () => {
                    </div>`
                 : `<div style="display:flex; flex-direction: column; gap: 0.15rem; width: 100%;">
                      <div style="display:flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin:0; color:#9a3412; font-size: 1.05rem; font-weight: 800; line-height: 1.2;">[${bossTitleName}]${raid.gamesCount || 7}場</h3>
+                        <h3 style="margin:0; color:#0369a1; font-size: 1.05rem; font-weight: 800; line-height: 1.2;">[${bossTitleName}]${raid.gamesCount || 7}場</h3>
                      </div>
-                     <div style="font-weight:800; font-size: 0.92rem; color: #c2410c; line-height: 1.2;">${raid.time}</div>
+                     <div style="font-weight:800; font-size: 0.92rem; color: #0284c7; line-height: 1.2;">${raid.time}</div>
                    </div>`;
 
             const noteBannerHtml = raid.note ? `
@@ -6412,7 +6463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="report-team-title" style="font-weight: 800; font-size: 0.82rem; color: #1e3a8a; white-space: nowrap;">
                                 ${bossNick}
                             </span>
-                            ${timeStr ? `<span style="font-weight: 800; font-size: 0.78rem; color: #ea580c; background: #fff7ed; padding: 1px 4px; border-radius: 4px; border: 1px solid #fed7aa; white-space: nowrap; flex-shrink: 0; line-height: 1.2;">${timeStr}</span>` : ''}
+                            ${timeStr ? `<span style="font-weight: 800; font-size: 0.78rem; color: #0284c7; background: #f0f9ff; padding: 1px 4px; border-radius: 4px; border: 1px solid #bae6fd; white-space: nowrap; flex-shrink: 0; line-height: 1.2;">${timeStr}</span>` : ''}
                             ${dkGamesBadge}
                         </div>
                         ${channelBoxHtml}
@@ -6468,14 +6519,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!m || !m.name) {
                         const reservedRole = (team.slotRoles && team.slotRoles[slotIdx]) ? team.slotRoles[slotIdx] : '';
                         const cleanReservedRole = stripRoleIcon(reservedRole);
+                        const isJobRedundantReserved = /^(黑騎|黑騎士|聖騎|聖騎士|英雄|十字軍|狂戰士|弓手|箭神|獵人|神射|神射手|弩手|刺客|夜使|夜使者|刀賊|俠盜|神偷|暗影神偷|拳霸|打手|槍神|槍手|法師|大冰雷|冰雷|大火毒|火毒|主教|祭司|僧侶)$/.test(cleanReservedRole);
+                        const showReservedRole = cleanReservedRole && !isJobRedundantReserved;
                         const roleInfo = getTacticalRoleInfo(cleanReservedRole);
-                        const roleBadge = cleanReservedRole ? `<span class="member-role-badge ${roleInfo.cssClass}">${escapeHtml(cleanReservedRole)}</span>` : '';
+                        const roleBadge = showReservedRole ? `<span class="member-role-badge ${roleInfo.cssClass}">${escapeHtml(cleanReservedRole)}</span>` : '';
 
                         rowCells += `
                             <td class="col-slot-cell is-empty-slot" style="text-align: center; cursor: pointer;" onclick="if(typeof window.editConfirmedTeam==='function')window.editConfirmedTeam(confirmedTeams[${actualTeamIdx}])" title="席位空缺（點擊進入編輯新增成員）">
                                 <div class="slot-inner" style="align-items: center; justify-content: center;">
                                     <span class="slot-empty-text" style="color: #94a3b8; font-weight: 700;">-</span>
-                                    ${cleanReservedRole ? `<div class="slot-role-row" style="justify-content: center; margin-top: 1px;">${roleBadge}</div>` : ''}
+                                    ${showReservedRole ? `<div class="slot-role-row" style="justify-content: center; margin-top: 1px;">${roleBadge}</div>` : ''}
                                 </div>
                             </td>
                         `;
@@ -6484,6 +6537,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         const isMe = currentUser && name.toLowerCase() === currentUser.toLowerCase();
                         const roleTag = m.roleTag || ((team.slotRoles && team.slotRoles[slotIdx]) ? team.slotRoles[slotIdx] : '');
                         const cleanRoleTag = stripRoleIcon(roleTag);
+                        const isJobRedundantRole = /^(黑騎|黑騎士|聖騎|聖騎士|英雄|十字軍|狂戰士|弓手|箭神|獵人|神射|神射手|弩手|刺客|夜使|夜使者|刀賊|俠盜|神偷|暗影神偷|拳霸|打手|槍神|槍手|法師|大冰雷|冰雷|大火毒|火毒|主教|祭司|僧侶)$/.test(cleanRoleTag);
+                        const showRoleTag = cleanRoleTag && !isJobRedundantRole;
                         const roleInfo = getTacticalRoleInfo(cleanRoleTag);
                         const normJob = normalizeJobName(m.job);
                         const confirmedNotes = getSurveyNotesByMemberOrChar(name);
@@ -6491,11 +6546,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         const lvlStr = m.level ? `Lv.${m.level}` : '';
 
                         // 懸停完整提示：名字 + 等級 + 職業 + 定位 + 備註
-                        const memberFullInfo = `${name}${lvlStr ? ` (${lvlStr})` : ''}${normJob ? ` [${normJob}]` : ''}${cleanRoleTag ? ` 【${cleanRoleTag}】` : ''}${confirmedNotes ? `\n📝 備註：${confirmedNotes}` : ''}`;
+                        const memberFullInfo = `${name}${lvlStr ? ` (${lvlStr})` : ''}${normJob ? ` [${normJob}]` : ''}${showRoleTag ? ` 【${cleanRoleTag}】` : ''}${confirmedNotes ? `\n📝 備註：${confirmedNotes}` : ''}`;
 
-                        const roleBadge = cleanRoleTag ? `<span class="member-role-badge ${roleInfo.cssClass}" title="${escapeHtml(memberFullInfo)}">${escapeHtml(cleanRoleTag)}</span>` : '';
+                        const roleBadge = showRoleTag ? `<span class="member-role-badge ${roleInfo.cssClass}" title="${escapeHtml(memberFullInfo)}">${escapeHtml(cleanRoleTag)}</span>` : '';
                         const jobTag = normJob ? `<span class="slot-job-text" title="${escapeHtml(name)}${lvlStr ? ` (${lvlStr})` : ''}">${escapeHtml(normJob)}</span>` : '';
-                        const charMatch = (typeof CHARACTER_ROSTER !== 'undefined' ? CHARACTER_ROSTER : []).find(c => c && c.id && c.id.trim().toLowerCase() === name.toLowerCase() && (!normJob || c.job === normJob));
+                        const charMatch = findRosterCharacter(name, normJob);
                         const hasMaple20 = !!(m.hasMaple20 || (charMatch && (charMatch.hasMaple20 || charMatch.maple20)));
 
                         rowCells += `
@@ -6509,7 +6564,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                              ${isMe ? '<small style="background:#22c55e; color:#fff; font-size:0.6rem; font-weight:800; padding:0 3px; border-radius:4px; margin-left:1px;">我</small>' : ''}
                                         </span>
                                     </div>
-                                    ${cleanRoleTag ? `<div class="slot-role-row" style="margin-top: 1px; display: flex; align-items: center; width: 100%; overflow: hidden;">${roleBadge}</div>` : ''}
+                                    ${showRoleTag ? `<div class="slot-role-row" style="margin-top: 1px; display: flex; align-items: center; width: 100%; overflow: hidden;">${roleBadge}</div>` : ''}
                                 </div>
                             </td>
                         `;
@@ -7110,8 +7165,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const card = document.createElement('div');
                 card.className = 'glass-card';
-                card.style.background = isHistory ? '#eae2d4' : '#f6f0e6';
-                card.style.border = '1.5px solid #e4d5c1';
+                card.style.background = isHistory ? '#f8fafc' : '#ffffff';
+                card.style.border = '1.5px solid #bae6fd';
+                card.style.boxShadow = '0 4px 14px rgba(2, 132, 199, 0.08)';
                 card.style.borderRadius = '12px';
                 card.style.padding = '1.5rem';
                 card.style.opacity = isHistory ? '0.85' : '1';
@@ -7130,7 +7186,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 header.innerHTML = `
                     <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.6rem; width: 100%;">
-                        <h3 style="color: #9a3412; margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.4;">[${bossName}]${team.gamesCount || 7}場 ${timeDisplay}</h3>
+                        <h3 style="color: #0369a1; margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.4;">[${bossName}]${team.gamesCount || 7}場 ${timeDisplay}</h3>
                         ${channelInfo}
                     </div>
                 `;
@@ -9776,7 +9832,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const jobColor = getHighContrastJobColor(chip.job);
                     const cleanRole = stripRoleIcon(chip.roleTag);
                     const chipNotes = getSurveyNotesByMemberOrChar(chip.name, responses);
-                    const charMatch = (CHARACTER_ROSTER || []).find(c => c && c.id.toLowerCase() === (chip.name || '').toLowerCase() && (!chip.job || c.job === chip.job));
+                    const charMatch = findRosterCharacter(chip.name, chip.job);
                     const hasMaple20 = !!(charMatch && (charMatch.hasMaple20 || charMatch.maple20));
                     cellBody = `
                         <div class="smart-matrix-chip-cell filled-slot ${hasMaple20 ? 'has-maple20' : ''} ${conflictInfo.hasConflict ? 'has-conflict' : ''}"
@@ -11041,6 +11097,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Global Floating Heart Interactive Widget (全站懸浮愛心互動)
     // ========================================================
     const HEART_EASTER_EGGS = [
+        // --- 冬日雪人專屬加持語錄 ---
+        { icon: '⛄', text: '雪人加持中～願大家待會開箱必閃金光！' },
+        { icon: '❄️', text: '外面天冷，打王前手要先搓熱再按技能喔！' },
+        { icon: '☕', text: '喝杯熱可可暖暖身，跟公會夥伴一起爽刷整晚！' },
+        { icon: '🧣', text: '天氣轉涼了，出團別著涼，心態穩穩推倒王！' },
+        { icon: '🏔️', text: '冰原雪域的風再大，也吹不熄我們 SoulMine 拓荒的熱情！' },
+        { icon: '❄️', text: '看著窗外的初雪，就像今天滿地的寶箱一樣美麗～' },
+        { icon: '🧤', text: '戴好手套、整理背包，今晚打王一個都不能少！' },
         // --- 暖心日常與打王 ---
         { icon: '✨', text: '今天打王一定順利出大寶、人人有箱子！' },
         { icon: '☕', text: '辛苦了！謝謝你為公會出團出一份力～' },
@@ -11216,15 +11280,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const randomOffsetX = Math.floor(Math.random() * 26) - 13;
             particle.style.setProperty('--offset-x', `${randomOffsetX}px`);
 
-            // 隨機出現「+1」或「功德+1」
+            // 隨機出現「+1」或冬日雪人加持特效
             const floatingOptions = [
-                '+1 🍁',
-                '+1',
-                '+1 🍂',
-                '功德+1 🍁',
-                '功德+1 🪵',
-                '功德+1 ✨',
-                '功德+1'
+                '+1 ❄️',
+                '+1 ⛄',
+                '+1 ✨',
+                '歐氣+1 ❄️',
+                '好運+1 ✨',
+                '溫暖+1 ☕',
+                '功德+1 ⛄',
+                '+1'
             ];
             particle.textContent = floatingOptions[Math.floor(Math.random() * floatingOptions.length)];
 
@@ -11287,55 +11352,57 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================
-    // Autumn Falling Maple Leaves Animated Background (秋日落楓飄落)
+    // Winter Falling Snowflakes Animated Background (冬日漫天雪花飄落)
     // ========================================================
-    function initMapleLeaves() {
+    function initSnowfall() {
         try {
-            const container = document.getElementById('maple-leaves-bg');
+            const container = document.getElementById('snow-bg') || document.getElementById('maple-leaves-bg');
             if (!container) return;
             container.innerHTML = '';
             const isMobile = window.innerWidth <= 680;
-            const leafCount = isMobile ? 12 : 24;
-            const leafIcons = ['🍁', '🍂', '🍁', '🍁', '🍂'];
-            const leafShadows = [
-                'drop-shadow(0 0 8px rgba(234, 88, 12, 0.45))',
-                'drop-shadow(0 0 10px rgba(225, 29, 72, 0.4))',
-                'drop-shadow(0 0 6px rgba(245, 158, 11, 0.45))',
-                'drop-shadow(0 0 8px rgba(180, 83, 9, 0.35))'
+            const snowCount = isMobile ? 18 : 36;
+            const snowIcons = ['❄️', '❅', '•', '❄', '✨'];
+            const snowShadows = [
+                'drop-shadow(0 0 8px rgba(186, 230, 253, 0.9))',
+                'drop-shadow(0 0 10px rgba(125, 211, 252, 0.8))',
+                'drop-shadow(0 0 6px rgba(255, 255, 255, 0.95))',
+                'drop-shadow(0 0 12px rgba(14, 165, 233, 0.6))'
             ];
 
-            for (let i = 0; i < leafCount; i++) {
-                const leaf = document.createElement('div');
-                leaf.className = 'maple-leaf';
-                leaf.textContent = leafIcons[Math.floor(Math.random() * leafIcons.length)];
+            for (let i = 0; i < snowCount; i++) {
+                const snow = document.createElement('div');
+                snow.className = 'snow-particle';
+                snow.textContent = snowIcons[Math.floor(Math.random() * snowIcons.length)];
                 const leftPos = Math.random() * 100;
-                const size = 16 + Math.random() * 20; // 16px ~ 36px
-                const duration = 10 + Math.random() * 14; // 10s ~ 24s (自然柔和漫飄)
-                const delay = -Math.random() * duration; // 負 delay 讓楓葉在頁面一載入時就均勻分佈在全螢幕各高度
-                const drift = (Math.random() - 0.5) * 160; // -80px ~ +80px 輕微隨風擺動
+                const size = 12 + Math.random() * 20; // 12px ~ 32px
+                const duration = 7 + Math.random() * 12; // 7s ~ 19s (輕柔漫天飛雪)
+                const delay = -Math.random() * duration; // 負 delay 讓雪花在頁面一載入時就均勻分佈在全螢幕各高度
+                const drift = (Math.random() - 0.5) * 140; // -70px ~ +70px 隨微風輕柔飄移
                 const rot = 180 + Math.random() * 360;
-                const flip = Math.random() > 0.5 ? 360 : 180;
-                const maxOp = 0.4 + Math.random() * 0.45; // 0.40 ~ 0.85 在淺咖大地背景上自然分明又柔和
-                const scale = 0.8 + Math.random() * 0.4;
-                const shadow = leafShadows[Math.floor(Math.random() * leafShadows.length)];
+                const maxOp = 0.45 + Math.random() * 0.45; // 0.45 ~ 0.90 在深藍暮色夜空背景下晶瑩剔透
+                const scale = 0.75 + Math.random() * 0.45;
+                const shadow = snowShadows[Math.floor(Math.random() * snowShadows.length)];
 
-                leaf.style.left = `${leftPos}%`;
-                leaf.style.fontSize = `${size}px`;
-                leaf.style.animationDuration = `${duration}s`;
-                leaf.style.animationDelay = `${delay}s`;
-                leaf.style.filter = shadow;
-                leaf.style.setProperty('--leaf-drift', `${drift}px`);
-                leaf.style.setProperty('--leaf-rot', `${rot}deg`);
-                leaf.style.setProperty('--leaf-flip', `${flip}deg`);
-                leaf.style.setProperty('--leaf-max-op', `${maxOp}`);
-                leaf.style.setProperty('--leaf-scale', `${scale}`);
+                snow.style.left = `${leftPos}%`;
+                snow.style.fontSize = `${size}px`;
+                snow.style.color = '#ffffff';
+                snow.style.animationDuration = `${duration}s`;
+                snow.style.animationDelay = `${delay}s`;
+                snow.style.filter = shadow;
+                snow.style.setProperty('--snow-drift', `${drift}px`);
+                snow.style.setProperty('--snow-rot', `${rot}deg`);
+                snow.style.setProperty('--snow-max-op', `${maxOp}`);
+                snow.style.setProperty('--snow-scale', `${scale}`);
 
-                container.appendChild(leaf);
+                container.appendChild(snow);
             }
         } catch (e) {
-            console.warn("Failed to init maple leaves:", e);
+            console.warn("Failed to init snowfall:", e);
         }
     }
+    // Backward compatibility aliases
+    window.initMapleLeaves = initSnowfall;
+    window.initSnowfall = initSnowfall;
 
     // --- Run App Initialization safely after all definitions ---
     initApp();
