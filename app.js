@@ -5056,7 +5056,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 gamesCount: raid.gamesCount || 7,
                 note: raid.note || '',
                 slotRoles: raid.slotRoles || {},
-                rolledChannels: [Math.floor(Math.random() * 800) + 1],
+                rolledChannels: [Math.floor(Math.random() * 1000) + 1],
                 finalChannel: null,
                 creator: effectiveCreator,
                 createdAt: raid.createdAt || Date.now(),
@@ -5544,9 +5544,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                         <div>
                             <h2 style="margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-                                <span style="color: #0369a1; font-weight: 900;">📋 突襲王專區</span>
-                                <span style="font-size: 0.88rem; color: #0284c7; font-weight: 700; background: #f0f9ff; border: 1.5px solid #bae6fd; padding: 0.2rem 0.65rem; border-radius: 16px;">(共 ${allActiveRaids.length} 組待組隊伍)</span>
-                                <button type="button" onclick="window.selectBossCategory('ALL')" class="btn-secondary" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 8px; border: 1.5px solid #7dd3fc; background: rgba(14, 165, 233, 0.12); color: #0284c7; font-weight: 700; cursor: pointer;" title="直接查看所有 Boss 的待組隊伍">
+                                <span style="color: #b91c1c; font-weight: 900;">📋 突襲王專區</span>
+                                <span style="font-size: 0.88rem; color: #dc2626; font-weight: 700; background: #fef2f2; border: 1.5px solid #fecaca; padding: 0.2rem 0.65rem; border-radius: 16px;">(共 ${allActiveRaids.length} 組待組隊伍)</span>
+                                <button type="button" onclick="window.selectBossCategory('ALL')" class="btn-secondary" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 8px; border: 1.5px solid #fca5a5; background: rgba(220, 38, 38, 0.1); color: #b91c1c; font-weight: 700; cursor: pointer;" title="直接查看所有 Boss 的待組隊伍">
                                     👀 查看全部待組隊伍 (${allActiveRaids.length})
                                 </button>
                             </h2>
@@ -5591,9 +5591,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 let upcomingHtml = '';
                 if (activeCount > 0 && activeBossRaids[0].time) {
                     upcomingHtml = `
-                        <div style="margin-top: 0.65rem; background: #f0f9ff; padding: 0.45rem 0.65rem; border-radius: 8px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #bae6fd; gap: 0.3rem;">
-                            <span style="color: #0369a1; font-weight: 700; white-space: nowrap;">最近：</span>
-                            <strong style="color: #0284c7; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${activeBossRaids[0].time}</strong>
+                        <div style="margin-top: 0.65rem; background: #fffbeb; padding: 0.45rem 0.65rem; border-radius: 8px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #fde68a; gap: 0.3rem;">
+                            <span style="color: #b91c1c; font-weight: 700; white-space: nowrap;">最近：</span>
+                            <strong style="color: #dc2626; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${activeBossRaids[0].time}</strong>
                         </div>
                     `;
                 }
@@ -5613,8 +5613,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         ${upcomingHtml}
                     </div>
-                    <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end; align-items: center; border-top: 1.5px solid #e0f2fe; padding-top: 0.7rem;">
-                        <button type="button" onclick="event.stopPropagation(); window.selectBossCategory('${escapeHtml(b.name)}')" style="background: none; border: none; color: #0284c7; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0;">
+                    <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end; align-items: center; border-top: 1.5px solid #fef3c7; padding-top: 0.7rem;">
+                        <button type="button" onclick="event.stopPropagation(); window.selectBossCategory('${escapeHtml(b.name)}')" style="background: none; border: none; color: #b91c1c; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0;">
                             進入查看隊伍 ➔
                         </button>
                     </div>
@@ -5656,10 +5656,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             </button>
                             <div style="display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0;">
                                 <span style="font-size: 1.5rem; line-height: 1;">${currentBossInfo.icon}</span>
-                                <h2 style="margin: 0; font-size: 1.3rem; color: #0369a1; font-weight: 900; white-space: nowrap;">
+                                <h2 style="margin: 0; font-size: 1.3rem; color: #b91c1c; font-weight: 900; white-space: nowrap;">
                                     【${currentBossInfo.name}】待組隊伍
                                 </h2>
-                                <span style="background: #f0f9ff; color: #0284c7; border: 1.5px solid #bae6fd; padding: 0.15rem 0.55rem; border-radius: 14px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;">
+                                <span style="background: #fef2f2; color: #dc2626; border: 1.5px solid #fecaca; padding: 0.15rem 0.55rem; border-radius: 14px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;">
                                     ${countBadge}
                                 </span>
                             </div>
@@ -5684,9 +5684,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (activeRaids.length === 0 && expiredRaids.length === 0) {
             container.innerHTML = `
-                <div style="width: 100%; box-sizing: border-box; text-align: center; padding: 3.5rem 1.5rem; background: #f0f9ff; border-radius: 14px; border: 1.5px dashed #bae6fd;">
+                <div style="width: 100%; box-sizing: border-box; text-align: center; padding: 3.5rem 1.5rem; background: #fffbeb; border-radius: 14px; border: 1.5px dashed #fde68a;">
                     <div style="font-size: 3.5rem; margin-bottom: 0.8rem;">${currentBossInfo.icon}</div>
-                    <h3 style="color: #0369a1; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的待組隊伍</h3>
+                    <h3 style="color: #b91c1c; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的待組隊伍</h3>
                     <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;">想發起挑戰嗎？歡迎點擊下方按鈕立即建立新出團！</p>
                     <div style="display: flex; gap: 0.6rem; align-items: center; justify-content: center; flex-wrap: wrap;">
                         ${getCreateLoginButtonHtml()}
@@ -5705,13 +5705,13 @@ document.addEventListener('DOMContentLoaded', () => {
             emptyBanner.style.boxSizing = 'border-box';
             emptyBanner.style.textAlign = 'center';
             emptyBanner.style.padding = '2.5rem 1.5rem';
-            emptyBanner.style.background = '#f0f9ff';
+            emptyBanner.style.background = '#fffbeb';
             emptyBanner.style.borderRadius = '14px';
-            emptyBanner.style.border = '1.5px dashed #bae6fd';
+            emptyBanner.style.border = '1.5px dashed #fde68a';
             emptyBanner.style.marginBottom = '0.5rem';
             emptyBanner.innerHTML = `
                 <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">${currentBossInfo.icon}</div>
-                <h3 style="color: #0369a1; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的有效待組隊伍</h3>
+                <h3 style="color: #b91c1c; margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 800;">目前尚無【${currentBossInfo.name}】的有效待組隊伍</h3>
                 <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.2rem;">下方僅有過期流團紀錄，歡迎立即建立新出團！</p>
                 <div style="display: flex; gap: 0.6rem; align-items: center; justify-content: center; flex-wrap: wrap;">
                     ${getCreateLoginButtonHtml()}
@@ -5793,9 +5793,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const slotRoleText = cleanSlotRole ? ` - ${cleanSlotRole}` : '';
                     return `
                         <div onclick="openJoinModal('${raid.id}', ${slotIdx})" 
-                             style="cursor: pointer; border: 1.5px dashed #38bdf8; background: #f0f9ff; padding: 0.38rem 0.4rem; border-radius: 6px; font-size: 0.78rem; color: #0284c7; text-align: center; font-weight: 700; transition: all 0.2s; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;" 
-                             onmouseover="this.style.background='#e0f2fe'" 
-                             onmouseout="this.style.background='#f0f9ff'" 
+                             style="cursor: pointer; border: 1.5px dashed #dc2626; background: #fef2f2; padding: 0.38rem 0.4rem; border-radius: 6px; font-size: 0.78rem; color: #b91c1c; text-align: center; font-weight: 700; transition: all 0.2s; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;" 
+                             onmouseover="this.style.background='#fee2e2'" 
+                             onmouseout="this.style.background='#fef2f2'" 
                              title="點擊報名此位置 (第 ${slotNum} 位${slotRoleText})">
                             <div>➕ 點擊報名 (第 ${slotNum} 位)</div>
                             ${cleanSlotRole ? `<span class="member-role-badge ${roleInfo.cssClass}" style="font-size: 0.68rem; padding: 0.06rem 0.35rem; border-radius: 4px; display: inline-block;">${escapeHtml(cleanSlotRole)}</span>` : ''}
@@ -5814,11 +5814,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 slotsHtml = `
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.5rem; margin-bottom: 0.45rem;">
                         <div>
-                            <div style="color: ${isExpired ? '#94a3b8' : '#0369a1'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#bae6fd'}; padding-bottom: 0.15rem;">A 隊</div>
+                            <div style="color: ${isExpired ? '#94a3b8' : '#b91c1c'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#fde68a'}; padding-bottom: 0.15rem;">A 隊</div>
                             <div style="display: flex; flex-direction: column; gap: 0.22rem;">${team1Html}</div>
                         </div>
                         <div>
-                            <div style="color: ${isExpired ? '#94a3b8' : '#0369a1'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#bae6fd'}; padding-bottom: 0.15rem;">B 隊</div>
+                            <div style="color: ${isExpired ? '#94a3b8' : '#b91c1c'}; font-weight: 800; margin-bottom: 0.3rem; font-size: 0.85rem; border-bottom: 1.5px solid ${isExpired ? '#e2e8f0' : '#fde68a'}; padding-bottom: 0.15rem;">B 隊</div>
                             <div style="display: flex; flex-direction: column; gap: 0.22rem;">${team2Html}</div>
                         </div>
                     </div>
@@ -5871,9 +5871,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.opacity = '0.78';
                 card.style.filter = 'grayscale(35%)';
             } else {
-                card.style.background = '#ffffff';
-                card.style.border = '1.5px solid #bae6fd';
-                card.style.boxShadow = '0 4px 14px rgba(2, 132, 199, 0.08)';
+                card.style.background = '#fffdf8';
+                card.style.border = '1.5px solid #fde68a';
+                card.style.boxShadow = '0 4px 14px rgba(185, 28, 28, 0.08)';
             }
 
             const bossTitleName = normalizeBossName(raid.boss);
@@ -5886,9 +5886,9 @@ document.addEventListener('DOMContentLoaded', () => {
                    </div>`
                 : `<div style="display:flex; flex-direction: column; gap: 0.15rem; width: 100%;">
                      <div style="display:flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin:0; color:#0369a1; font-size: 1.05rem; font-weight: 800; line-height: 1.2;">[${bossTitleName}]${raid.gamesCount || 7}場</h3>
+                        <h3 style="margin:0; color:#b91c1c; font-size: 1.05rem; font-weight: 800; line-height: 1.2;">[${bossTitleName}]${raid.gamesCount || 7}場</h3>
                      </div>
-                     <div style="font-weight:800; font-size: 0.92rem; color: #0284c7; line-height: 1.2;">${raid.time}</div>
+                     <div style="font-weight:800; font-size: 0.92rem; color: #dc2626; line-height: 1.2;">${raid.time}</div>
                    </div>`;
 
             const noteBannerHtml = raid.note ? `
@@ -6429,7 +6429,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const fullTooltip = `${escapeHtml(boss)}${gamesStr} ${timeStr}${displayNote ? `\n📝 備註：${escapeHtml(displayNote)}` : ''}`;
 
                 // Channel value
-                const currentCh = team.finalChannel || (team.rolledChannels && team.rolledChannels[0]) || (team.channels && team.channels !== '未指定' ? parseInt(team.channels) : '') || (Math.floor(Math.random() * 800) + 1);
+                const currentCh = team.finalChannel || (team.rolledChannels && team.rolledChannels[0]) || (team.channels && team.channels !== '未指定' ? parseInt(team.channels) : '') || (Math.floor(Math.random() * 1000) + 1);
                 if (!team.finalChannel) {
                     team.finalChannel = currentCh;
                     team.channels = String(currentCh);
@@ -6442,14 +6442,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const channelBoxHtml = isDk ? `
                     <div class="report-channel-box report-channel-box-dk" style="margin-top: 0.3rem; display: flex; align-items: center; justify-content: center; gap: 3px;">
-                        <input type="number" min="1" max="800" class="report-channel-input ${isLocked ? 'is-locked' : ''}" data-team-index="${actualTeamIdx}" value="${currentCh}" placeholder="頻道" ${isLocked ? 'disabled' : ''} title="${isLocked ? '頻道已鎖定 (點擊 🔒 解鎖)' : '輸入頻道 (1~800)'}">
+                        <input type="number" min="1" max="1000" class="report-channel-input ${isLocked ? 'is-locked' : ''}" data-team-index="${actualTeamIdx}" value="${currentCh}" placeholder="頻道" ${isLocked ? 'disabled' : ''} title="${isLocked ? '頻道已鎖定 (點擊 🔒 解鎖)' : '輸入頻道 (1~1000)'}">
                         <button type="button" class="btn-table-reroll-channel" data-team-index="${actualTeamIdx}" ${isLocked ? 'disabled' : ''} title="${isLocked ? '頻道已鎖定，請先點擊 🔒 解鎖' : '隨機骰頻道'}">🎲</button>
                         <button type="button" class="btn-table-lock-channel ${isLocked ? 'is-locked' : 'is-unlocked'}" data-team-index="${actualTeamIdx}" title="${isLocked ? '頻道已鎖定 (點擊解鎖以重新設定或骰頻道)' : '點擊鎖定頻道'}">${isLocked ? '🔒' : '🔓'}</button>
                         <a href="https://bulashiterminal.github.io/horntail-party-position-planner/" target="_blank" rel="noopener noreferrer" class="btn-table-position-map" title="站位圖規劃(開新分頁)">🗺️</a>
                     </div>
                 ` : `
                     <div class="report-channel-box report-channel-box-single" style="margin-top: 0.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;">
-                        <input type="number" min="1" max="800" class="report-channel-input ${isLocked ? 'is-locked' : ''}" data-team-index="${actualTeamIdx}" value="${currentCh}" placeholder="頻道" ${isLocked ? 'disabled' : ''} title="${isLocked ? '頻道已鎖定 (點擊下方 🔒 解鎖)' : '輸入頻道 (1~800)'}">
+                        <input type="number" min="1" max="1000" class="report-channel-input ${isLocked ? 'is-locked' : ''}" data-team-index="${actualTeamIdx}" value="${currentCh}" placeholder="頻道" ${isLocked ? 'disabled' : ''} title="${isLocked ? '頻道已鎖定 (點擊下方 🔒 解鎖)' : '輸入頻道 (1~1000)'}">
                         <div class="report-channel-btn-group">
                             <button type="button" class="btn-table-reroll-channel" data-team-index="${actualTeamIdx}" ${isLocked ? 'disabled' : ''} title="${isLocked ? '頻道已鎖定，請先點擊 🔒 解鎖' : '隨機骰頻道'}">🎲</button>
                             <button type="button" class="btn-table-lock-channel ${isLocked ? 'is-locked' : 'is-unlocked'}" data-team-index="${actualTeamIdx}" title="${isLocked ? '頻道已鎖定 (點擊解鎖以重新設定或骰頻道)' : '點擊鎖定頻道'}">${isLocked ? '🔒' : '🔓'}</button>
@@ -6463,7 +6463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="report-team-title" style="font-weight: 800; font-size: 0.82rem; color: #1e3a8a; white-space: nowrap;">
                                 ${bossNick}
                             </span>
-                            ${timeStr ? `<span style="font-weight: 800; font-size: 0.78rem; color: #0284c7; background: #f0f9ff; padding: 1px 4px; border-radius: 4px; border: 1px solid #bae6fd; white-space: nowrap; flex-shrink: 0; line-height: 1.2;">${timeStr}</span>` : ''}
+                            ${timeStr ? `<span style="font-weight: 800; font-size: 0.78rem; color: #b91c1c; background: #fef2f2; padding: 1px 4px; border-radius: 4px; border: 1px solid #fecaca; white-space: nowrap; flex-shrink: 0; line-height: 1.2;">${timeStr}</span>` : ''}
                             ${dkGamesBadge}
                         </div>
                         ${channelBoxHtml}
@@ -6740,7 +6740,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 let interval = 40;
                 let elapsed = 0;
                 const timer = setInterval(() => {
-                    const randCh = Math.floor(Math.random() * 800) + 1;
+                    const randCh = Math.floor(Math.random() * 1000) + 1;
                     inputEls.forEach(inp => inp.value = randCh);
                     elapsed += interval;
                     if (elapsed >= duration) {
@@ -6800,7 +6800,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else {
                         inp.removeAttribute('disabled');
                         inp.classList.remove('is-locked');
-                        inp.title = '輸入頻道 (1~800)';
+                        inp.title = '輸入頻道 (1~1000)';
                     }
                 });
             };
@@ -6818,7 +6818,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 const val = parseInt(e.target.value);
-                if (val && val >= 1 && val <= 800) {
+                if (val && val >= 1 && val <= 1000) {
                     team.finalChannel = val;
                     team.channels = String(val);
                     team.rolledChannels = [val];
@@ -7165,9 +7165,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const card = document.createElement('div');
                 card.className = 'glass-card';
-                card.style.background = isHistory ? '#f8fafc' : '#ffffff';
-                card.style.border = '1.5px solid #bae6fd';
-                card.style.boxShadow = '0 4px 14px rgba(2, 132, 199, 0.08)';
+                card.style.background = isHistory ? '#f8fafc' : '#fffdf8';
+                card.style.border = '1.5px solid #fde68a';
+                card.style.boxShadow = '0 4px 14px rgba(185, 28, 28, 0.08)';
                 card.style.borderRadius = '12px';
                 card.style.padding = '1.5rem';
                 card.style.opacity = isHistory ? '0.85' : '1';
@@ -7186,7 +7186,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 header.innerHTML = `
                     <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.6rem; width: 100%;">
-                        <h3 style="color: #0369a1; margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.4;">[${bossName}]${team.gamesCount || 7}場 ${timeDisplay}</h3>
+                        <h3 style="color: #b91c1c; margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.4;">[${bossName}]${team.gamesCount || 7}場 ${timeDisplay}</h3>
                         ${channelInfo}
                     </div>
                 `;
@@ -7332,7 +7332,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     };
                     card.appendChild(dropSection);
                 } else {
-                    // Channel selection for active teams (1 ~ 800)
+                    // Channel selection for active teams (1 ~ 1000)
                     const channelSection = document.createElement('div');
                     channelSection.style.marginTop = '1.5rem';
                     channelSection.style.padding = '1rem';
@@ -7365,15 +7365,15 @@ document.addEventListener('DOMContentLoaded', () => {
                             };
                         } else {
                             if (!team.rolledChannels || !Array.isArray(team.rolledChannels)) {
-                                team.rolledChannels = [Math.floor(Math.random() * 800) + 1];
+                                team.rolledChannels = [Math.floor(Math.random() * 1000) + 1];
                                 setTimeout(() => saveDB(), 0);
                             }
-                            const singleChannel = team.rolledChannels[0] || (Math.floor(Math.random() * 800) + 1);
+                            const singleChannel = team.rolledChannels[0] || (Math.floor(Math.random() * 1000) + 1);
 
                             channelSection.innerHTML = `
                                 <div style="margin-bottom: 0.8rem; font-weight: 600; font-size: 0.9rem; color: var(--text-main);">頻道選擇</div>
                                 <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-                                    <input type="number" min="1" max="800" class="channel-input" value="${singleChannel}" style="width: 85px; padding: 0.4rem; font-size: 1rem; border: 1px solid var(--card-border); border-radius: 4px; text-align: center; color: #4a4559; background: #fff;">
+                                    <input type="number" min="1" max="1000" class="channel-input" value="${singleChannel}" style="width: 85px; padding: 0.4rem; font-size: 1rem; border: 1px solid var(--card-border); border-radius: 4px; text-align: center; color: #4a4559; background: #fff;">
                                     <button class="btn-secondary reroll-btn" style="padding: 0.4rem 0.8rem; font-size: 1rem;" title="隨機骰頻道">🎲</button>
                                     <button class="btn-primary select-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem;">鎖定</button>
                                     ${posMapBtnHtml}
@@ -7389,7 +7389,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 let interval = 50;
                                 let elapsed = 0;
                                 const timer = setInterval(() => {
-                                    inputEl.value = Math.floor(Math.random() * 800) + 1;
+                                    inputEl.value = Math.floor(Math.random() * 1000) + 1;
                                     elapsed += interval;
                                     if (elapsed >= duration) {
                                         clearInterval(timer);
@@ -7403,8 +7403,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             channelSection.querySelector('.select-btn').onclick = () => {
                                 const inputEl = channelSection.querySelector('.channel-input');
                                 const val = parseInt(inputEl.value);
-                                if (!val || val < 1 || val > 800) {
-                                    alert('請輸入 1~800 的有效頻道號碼！');
+                                if (!val || val < 1 || val > 1000) {
+                                    alert('請輸入 1~1000 的有效頻道號碼！');
                                     return;
                                 }
                                 team.finalChannel = val;
@@ -11097,6 +11097,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Global Floating Heart Interactive Widget (全站懸浮愛心互動)
     // ========================================================
     const HEART_EASTER_EGGS = [
+        // --- 聖誕節專屬許願語錄 ---
+        { icon: '🎄', text: '聖誕快樂！願今晚聖誕樹幫你把掉寶運點滿！' },
+        { icon: '🎅', text: '聖誕老人把你的幸運值塞滿襪子了，今晚摸箱必閃金光！' },
+        { icon: '🎁', text: '叮叮噹～今晚的戰利品就是公會最棒的聖誕禮物！' },
+        { icon: '🔔', text: '聖誕鈴聲響起，祝 SoulMine 全體出團順順利利、零墓碑！' },
+        { icon: '🌟', text: '對著聖誕樹頂的星星許願：10% 卷直接過、大寶掉不停！' },
+        { icon: '🧦', text: '床頭襪子掛好了嗎？希望明天裡面裝滿神裝跟楓幣！' },
         // --- 冬日雪人專屬加持語錄 ---
         { icon: '⛄', text: '雪人加持中～願大家待會開箱必閃金光！' },
         { icon: '❄️', text: '外面天冷，打王前手要先搓熱再按技能喔！' },
@@ -11280,16 +11287,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const randomOffsetX = Math.floor(Math.random() * 26) - 13;
             particle.style.setProperty('--offset-x', `${randomOffsetX}px`);
 
-            // 隨機出現「+1」或冬日雪人加持特效
+            // 隨機出現「+1」或聖誕樹許願特效
             const floatingOptions = [
-                '+1 ❄️',
-                '+1 ⛄',
-                '+1 ✨',
-                '歐氣+1 ❄️',
-                '好運+1 ✨',
+                '+1 🎄',
+                '+1 🎁',
+                '聖誕快樂 🎅',
+                '歐氣+1 🌟',
+                '禮物+1 🎁',
+                '好運+1 ❄️',
                 '溫暖+1 ☕',
-                '功德+1 ⛄',
-                '+1'
+                '功德+1 🎄'
             ];
             particle.textContent = floatingOptions[Math.floor(Math.random() * floatingOptions.length)];
 
@@ -11361,7 +11368,7 @@ document.addEventListener('DOMContentLoaded', () => {
             container.innerHTML = '';
             const isMobile = window.innerWidth <= 680;
             const snowCount = isMobile ? 18 : 36;
-            const snowIcons = ['❄️', '❅', '•', '❄', '✨'];
+            const snowIcons = ['❄️', '❅', '•', '❄', '✨', '🌟'];
             const snowShadows = [
                 'drop-shadow(0 0 8px rgba(186, 230, 253, 0.9))',
                 'drop-shadow(0 0 10px rgba(125, 211, 252, 0.8))',
