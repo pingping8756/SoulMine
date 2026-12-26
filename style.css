@@ -3975,7 +3975,54 @@ button {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Pre-Draft Character Cards: 統一固定長寬，有空間就上補 */
+/* Pre-Draft Character Cards: 雙欄（當天可出戰 ＋ 所有角色）與統一固定長寬 */
+.predraft-dual-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+}
+.predraft-col-box {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.45rem;
+    overflow: hidden;
+}
+.predraft-col-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid #cbd5e1;
+    flex-shrink: 0;
+}
+.predraft-col-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+    min-height: 0;
+}
+@media (max-width: 768px) {
+    .predraft-dual-columns {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow-y: auto;
+    }
+    .predraft-col-box {
+        max-height: 240px;
+    }
+}
+
 .predraft-cards-flow {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));

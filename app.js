@@ -502,10 +502,37 @@ function syncRosterToFirebase() {
 
 function saveCustomCharacter(charObj) {
     try {
-        let customList = getCustomCharacters().filter(c => !(c.id === charObj.id && c.job === charObj.job));
-        customList.push(charObj);
+        if (!charObj || !charObj.id) return;
+        const cleanId = String(charObj.id).trim();
+        const normJob = normalizeJobName(charObj.job || '火');
+        const levelVal = parseInt(charObj.level, 10) || 120;
+        const catVal = charObj.category || getCategoryByJob(normJob);
+        const normalizedChar = {
+            id: cleanId,
+            job: normJob,
+            level: levelVal,
+            category: catVal,
+            isCustom: true
+        };
+
+        // Ensure CHARACTER_ROSTER also contains/updates this character
+        if (Array.isArray(CHARACTER_ROSTER)) {
+            const existingIdx = CHARACTER_ROSTER.findIndex(c => c && c.id && c.id.trim().toLowerCase() === cleanId.toLowerCase() && normalizeJobName(c.job) === normJob);
+            if (existingIdx !== -1) {
+                CHARACTER_ROSTER[existingIdx].level = levelVal;
+                CHARACTER_ROSTER[existingIdx].category = catVal;
+            } else {
+                CHARACTER_ROSTER.push(normalizedChar);
+            }
+        }
+
+        let customList = getCustomCharacters().filter(c => !(c.id && c.id.trim().toLowerCase() === cleanId.toLowerCase() && normalizeJobName(c.job) === normJob));
+        customList.push(normalizedChar);
         localStorage.setItem('soulmine_custom_roster', JSON.stringify(customList));
         syncRosterToFirebase();
+
+        if (typeof window.renderRosterMgList === 'function') window.renderRosterMgList();
+        if (typeof window.renderCreateRosterKeys === 'function') window.renderCreateRosterKeys();
     } catch(e) {
         console.error("Failed to save custom character", e);
     }
@@ -3242,22 +3269,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        if (allAvailableCards.length === 0) {
-            container.innerHTML = `
-                <div style="text-align: center; padding: 3rem 1rem; color: #94a3b8;">
-                    <p style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.5rem 0;">📝 此時段尚無成員登記有空</p>
-                    <p style="font-size: 0.85rem; margin: 0;">請在問卷總表確認成員是否勾選此時段！</p>
-                </div>
-            `;
-            if (badgeTotal) badgeTotal.textContent = '(共 0 張)';
-            return;
-        }
-
         // Deduplicate cards so no duplicate character appears in available pool (名字與職業不重複)
         const seenKeys = new Set();
         const uniqueCards = [];
         allAvailableCards.forEach(c => {
-            const key = `${(c.id || '').trim().toLowerCase()}_${(c.job || '').trim()}`;
+            const key = `${(c.id || '').trim().toLowerCase()}_${normalizeJobName(c.job || '').trim()}`;
             if (!seenKeys.has(key)) {
                 seenKeys.add(key);
                 uniqueCards.push(c);
@@ -3265,7 +3281,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         allAvailableCards = uniqueCards;
 
-        // Update Category Counts on filter buttons
+        // Build All Roster Pool (所有角色卡)
+        const allRosterSeen = new Set();
+        let allRosterCards = [];
+        (CHARACTER_ROSTER || []).forEach(c => {
+            if (!c || !c.id) return;
+            const normJ = normalizeJobName(c.job || '');
+            const key = `${c.id.trim().toLowerCase()}_${normJ}`;
+            if (!allRosterSeen.has(key)) {
+                allRosterSeen.add(key);
+                const availMatch = allAvailableCards.find(ac => (ac.id || '').trim().toLowerCase() === c.id.trim().toLowerCase() && normalizeJobName(ac.job || '') === normJ);
+                allRosterCards.push({
+                    ...c,
+                    job: normJ || c.job,
+                    category: c.category || getCategoryByJob(normJ || c.job),
+                    memberName: availMatch ? availMatch.memberName : c.id,
+                    scroll: availMatch ? availMatch.scroll : '',
+                    isScrollYes: availMatch ? availMatch.isScrollYes : null,
+                    notes: availMatch ? availMatch.notes : ''
+                });
+            }
+        });
+
+        // Update Category Counts on filter buttons (based on 當天可出戰 or 所有角色)
         const forceCount = allAvailableCards.filter(c => c.category === '力職').length;
         const dexCount = allAvailableCards.filter(c => c.category === '敏職').length;
         const intCount = allAvailableCards.filter(c => c.category === '法職').length;
@@ -3280,10 +3318,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btnInt) btnInt.textContent = `✨ 法 (${intCount})`;
 
         if (badgeTotal) {
-            badgeTotal.textContent = `(共 ${allAvailableCards.length} 張)`;
+            badgeTotal.textContent = `(可出戰 ${allAvailableCards.length} 張 / 總名冊 ${allRosterCards.length} 張)`;
         }
 
-        // Sort by Job Category (力職 ➔ 敏職 ➔ 法職), then Job priority, then Level descending
+        // Sort helper
         const CATEGORY_ORDER = { '力職': 1, '敏職': 2, '法職': 3 };
         const JOB_ORDER_RANK = {
             '火': 10, '黑騎士': 10, '黑騎': 10,
@@ -3299,96 +3337,123 @@ document.addEventListener('DOMContentLoaded', () => {
             '冰': 31, '冰雷': 31,
             '主': 32, '主教': 32
         };
+        const sortCards = (list) => {
+            list.sort((a, b) => {
+                const catA = CATEGORY_ORDER[a.category] || 99;
+                const catB = CATEGORY_ORDER[b.category] || 99;
+                if (catA !== catB) return catA - catB;
 
-        allAvailableCards.sort((a, b) => {
-            const catA = CATEGORY_ORDER[a.category] || 99;
-            const catB = CATEGORY_ORDER[b.category] || 99;
-            if (catA !== catB) return catA - catB;
+                const jobA = JOB_ORDER_RANK[normalizeJobName(a.job)] || 99;
+                const jobB = JOB_ORDER_RANK[normalizeJobName(b.job)] || 99;
+                if (jobA !== jobB) return jobA - jobB;
 
-            const jobA = JOB_ORDER_RANK[normalizeJobName(a.job)] || 99;
-            const jobB = JOB_ORDER_RANK[normalizeJobName(b.job)] || 99;
-            if (jobA !== jobB) return jobA - jobB;
+                if ((b.level || 0) !== (a.level || 0)) {
+                    return (b.level || 0) - (a.level || 0);
+                }
+                return (a.id || '').localeCompare(b.id || '');
+            });
+        };
+        sortCards(allAvailableCards);
+        sortCards(allRosterCards);
 
-            if ((b.level || 0) !== (a.level || 0)) {
-                return (b.level || 0) - (a.level || 0);
+        const filterList = (list) => {
+            let res = list;
+            if (catFilter !== 'all') {
+                res = res.filter(c => c.category === catFilter);
             }
-            return (a.id || '').localeCompare(b.id || '');
-        });
+            if (searchKeyword) {
+                res = res.filter(c =>
+                    (c.id && c.id.toLowerCase().includes(searchKeyword)) ||
+                    (c.job && c.job.toLowerCase().includes(searchKeyword)) ||
+                    (c.memberName && c.memberName.toLowerCase().includes(searchKeyword))
+                );
+            }
+            return res;
+        };
 
-        // Filter by category
-        let filteredCards = allAvailableCards;
-        if (catFilter !== 'all') {
-            filteredCards = filteredCards.filter(c => c.category === catFilter);
-        }
-
-        // Filter by search keyword
-        if (searchKeyword) {
-            filteredCards = filteredCards.filter(c => 
-                (c.id && c.id.toLowerCase().includes(searchKeyword)) ||
-                (c.job && c.job.toLowerCase().includes(searchKeyword)) ||
-                (c.memberName && c.memberName.toLowerCase().includes(searchKeyword))
-            );
-        }
-
-        if (filteredCards.length === 0) {
-            container.innerHTML = `
-                <div style="text-align: center; padding: 2.5rem 1rem; color: #94a3b8;">
-                    <p style="font-size: 0.95rem; font-weight: 700; margin: 0 0 0.4rem 0;">🔍 查無符合條件的角色卡</p>
-                    <p style="font-size: 0.8rem; margin: 0;">請調整職業分類或搜尋關鍵字。</p>
-                </div>
-            `;
-            return;
-        }
-
+        const filteredAvail = filterList(allAvailableCards);
+        const filteredAll = filterList(allRosterCards);
         const isDragonKing = isDragonKingBoss(preDraftState.boss);
 
-        // Dense flow container: 統一固定長寬，有空間就上補，名字不重複
-        let html = '<div class="predraft-cards-flow">';
-
-        filteredCards.forEach(c => {
-            const slotIdx = preDraftState.slots.findIndex(s => s && s.name === c.id && s.job === c.job);
-            const isSelected = slotIdx !== -1;
-            const slotNum = isSelected ? (isDragonKing ? (slotIdx < 6 ? `隊1-${slotIdx+1}` : `隊2-${slotIdx-5}`) : `#${slotIdx+1}`) : '';
-
-            // Check if another character from the same member is already drafted
-            const memberChars = getMemberBoundRoster(c.memberName);
-            const isSameMemberDrafted = !isSelected && preDraftState.slots.some(s => s && s.name && memberChars.some(mc => mc.id.toLowerCase() === s.name.toLowerCase() && mc.job === s.job));
-
-            const catClass = c.category === '力職' ? 'cat-force' : (c.category === '敏職' ? 'cat-dex' : 'cat-int');
-            const selectedClass = isSelected ? 'selected' : '';
-            const hasMaple20 = !!(c.hasMaple20 || c.maple20);
-            const jobColor = getHighContrastJobColor(c.job);
-
-            const scrollTag = c.isScrollYes 
-                ? '<span style="font-size:0.64rem; color:#15803d; background:#dcfce7; padding:1px 3px; border-radius:3px; font-weight:800; white-space:nowrap;">吃券</span>' 
-                : '<span style="font-size:0.64rem; color:#dc2626; background:#fee2e2; padding:1px 3px; border-radius:3px; font-weight:800; white-space:nowrap;">不吃</span>';
-
-            const normJob = normalizeJobName(c.job);
-            const cardTitle = isSelected 
-                ? `[席位 ${slotNum}] 點擊退選${hasMaple20 ? ' (持有楓祝20)' : ''}` 
-                : `角色: ${escapeHtml(c.id)} (${escapeHtml(normJob)} Lv.${c.level})${hasMaple20 ? ' [持有楓祝20]' : ''} | 擁有者: ${escapeHtml(c.memberName)}${c.notes ? ' | 備註: ' + escapeHtml(c.notes) : ''} (點擊入座)`;
-
-            // 名字不重複：卡片頂部只顯示角色 ID，下方顯示職業與吃券狀態，擁有者在 hover tooltip 中提示
-            html += `
-                <div class="predraft-card-chip ${catClass} ${selectedClass} ${hasMaple20 ? 'has-maple20' : ''}"
-                     onclick="window.togglePreDraftCharacter('${escapeHtml(c.id)}', '${escapeHtml(normJob)}', ${c.level})"
-                     title="${cardTitle}">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.15rem; line-height: 1.15;">
-                        <strong style="font-size: 0.82rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.id)}</strong>
-                        ${isSelected ? `<span style="background: #16a34a; color: #ffffff; font-size: 0.64rem; font-weight: 800; padding: 1px 4px; border-radius: 3px; white-space: nowrap;">✓ ${slotNum}</span>` : 
-                          (isSameMemberDrafted ? `<span style="background: #fef3c7; color: #b45309; font-size: 0.62rem; font-weight: 700; padding: 1px 3px; border-radius: 3px; white-space: nowrap;" title="${escapeHtml(c.memberName)} 已出戰其他角色">同人</span>` : 
-                          `<span style="font-size: 0.68rem; color: #64748b; font-weight: 700; white-space: nowrap;">Lv.${c.level}</span>`)}
+        const renderChipsHtml = (cards, showScrollTag = true) => {
+            if (cards.length === 0) {
+                return `
+                    <div style="text-align: center; padding: 2rem 0.6rem; color: #94a3b8;">
+                        <p style="font-size: 0.85rem; font-weight: 700; margin: 0;">無符合條件的角色卡</p>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.15rem; line-height: 1.15;">
-                        <span style="font-size: 0.74rem; font-weight: 800; color: ${jobColor}; white-space: nowrap;">${escapeHtml(normJob)}</span>
-                        ${scrollTag}
+                `;
+            }
+            let h = '<div class="predraft-cards-flow">';
+            cards.forEach(c => {
+                const normJob = normalizeJobName(c.job);
+                const slotIdx = preDraftState.slots.findIndex(s => s && s.name === c.id && normalizeJobName(s.job) === normJob);
+                const isSelected = slotIdx !== -1;
+                const slotNum = isSelected ? (isDragonKing ? (slotIdx < 6 ? `隊1-${slotIdx+1}` : `隊2-${slotIdx-5}`) : `#${slotIdx+1}`) : '';
+
+                const memberChars = getMemberBoundRoster(c.memberName || c.id);
+                const isSameMemberDrafted = !isSelected && preDraftState.slots.some(s => s && s.name && memberChars.some(mc => mc.id.toLowerCase() === s.name.toLowerCase() && mc.job === s.job));
+
+                const catClass = c.category === '力職' ? 'cat-force' : (c.category === '敏職' ? 'cat-dex' : 'cat-int');
+                const selectedClass = isSelected ? 'selected' : '';
+                const hasMaple20 = !!(c.hasMaple20 || c.maple20);
+                const jobColor = getHighContrastJobColor(c.job);
+
+                let rightBadgeHtml = '';
+                if (showScrollTag && c.isScrollYes !== null && c.isScrollYes !== undefined) {
+                    rightBadgeHtml = c.isScrollYes
+                        ? '<span style="font-size:0.64rem; color:#15803d; background:#dcfce7; padding:1px 3px; border-radius:3px; font-weight:800; white-space:nowrap;">吃券</span>'
+                        : '<span style="font-size:0.64rem; color:#dc2626; background:#fee2e2; padding:1px 3px; border-radius:3px; font-weight:800; white-space:nowrap;">不吃</span>';
+                } else {
+                    rightBadgeHtml = `<span style="font-size:0.64rem; color:#64748b; font-weight:700; white-space:nowrap;">Lv.${c.level || 120}</span>`;
+                }
+
+                const cardTitle = isSelected
+                    ? `[席位 ${slotNum}] 點擊退選${hasMaple20 ? ' (持有楓祝20)' : ''}`
+                    : `角色: ${escapeHtml(c.id)} (${escapeHtml(normJob)} Lv.${c.level})${hasMaple20 ? ' [持有楓祝20]' : ''}${c.memberName ? ' | 擁有者: ' + escapeHtml(c.memberName) : ''}${c.notes ? ' | 備註: ' + escapeHtml(c.notes) : ''} (點擊入座)`;
+
+                h += `
+                    <div class="predraft-card-chip ${catClass} ${selectedClass} ${hasMaple20 ? 'has-maple20' : ''}"
+                         onclick="window.togglePreDraftCharacter('${escapeHtml(c.id)}', '${escapeHtml(normJob)}', ${c.level || 120})"
+                         title="${cardTitle}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.15rem; line-height: 1.15;">
+                            <strong style="font-size: 0.82rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.id)}</strong>
+                            ${isSelected ? `<span style="background: #16a34a; color: #ffffff; font-size: 0.64rem; font-weight: 800; padding: 1px 4px; border-radius: 3px; white-space: nowrap;">✓ ${slotNum}</span>` :
+                              (isSameMemberDrafted ? `<span style="background: #fef3c7; color: #b45309; font-size: 0.62rem; font-weight: 700; padding: 1px 3px; border-radius: 3px; white-space: nowrap;" title="${escapeHtml(c.memberName || c.id)} 已出戰其他角色">同人</span>` :
+                              `<span style="font-size: 0.68rem; color: #64748b; font-weight: 700; white-space: nowrap;">Lv.${c.level || 120}</span>`)}
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.15rem; line-height: 1.15;">
+                            <span style="font-size: 0.74rem; font-weight: 800; color: ${jobColor}; white-space: nowrap;">${escapeHtml(normJob)}</span>
+                            ${rightBadgeHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            h += '</div>';
+            return h;
+        };
+
+        container.innerHTML = `
+            <div class="predraft-dual-columns">
+                <div class="predraft-col-box">
+                    <div class="predraft-col-header">
+                        <span>🎴 當天可出戰角色</span>
+                        <span style="font-size: 0.74rem; color: #16a34a; font-weight: 800;">${filteredAvail.length} 張</span>
+                    </div>
+                    <div class="predraft-col-scroll">
+                        ${renderChipsHtml(filteredAvail, true)}
                     </div>
                 </div>
-            `;
-        });
-
-        html += '</div>';
-        container.innerHTML = html;
+                <div class="predraft-col-box">
+                    <div class="predraft-col-header">
+                        <span>📚 所有角色卡</span>
+                        <span style="font-size: 0.74rem; color: #0284c7; font-weight: 800;">${filteredAll.length} 張</span>
+                    </div>
+                    <div class="predraft-col-scroll">
+                        ${renderChipsHtml(filteredAll, false)}
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     window.togglePreDraftCharacter = function(charId, charJob, charLevel) {
@@ -3594,9 +3659,21 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
 
-                    // Build final members
+                    // Build final members & auto-sync any missing character to CHARACTER_ROSTER
+                    let rosterAdded = false;
                     const finalMembers = validMembers.map(m => {
                         const isThisCreator = Boolean(m.name && creatorName && m.name.toLowerCase() === creatorName.toLowerCase());
+                        const normMJob = normalizeJobName(m.job || '');
+                        if (m.name && normMJob && !findRosterCharacter(m.name, normMJob)) {
+                            CHARACTER_ROSTER.push({
+                                id: String(m.name).trim(),
+                                job: normMJob,
+                                level: m.level || 120,
+                                category: getCategoryByJob(normMJob),
+                                isCustom: true
+                            });
+                            rosterAdded = true;
+                        }
                         return {
                             slotIndex: m.slotIndex,
                             name: m.name,
@@ -3607,6 +3684,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             isCreator: isThisCreator
                         };
                     });
+                    if (rosterAdded) {
+                        syncRosterToFirebase();
+                        if (typeof window.renderRosterMgList === 'function') window.renderRosterMgList();
+                        if (typeof window.renderCreateRosterKeys === 'function') window.renderCreateRosterKeys();
+                    }
 
                     if (preDraftState.editingConfirmedTeamId !== null && preDraftState.editingConfirmedTeamId !== undefined) {
                         // UPDATE EXISTING CONFIRMED TEAM
@@ -7503,6 +7585,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lower === 'lumi') return 'Lumi';
         if (lower === 'eric') return 'Eric';
         if (lower === 'dana') return 'Dana';
+        if (lower === 'steve') return 'Steve';
         if (lower === 'ohni' || lower === '阿甘') return '阿甘';
         return u;
     }
@@ -7747,8 +7830,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if ((lowerName === 'lumi' && lowerPass === 'lumi') ||
                     (lowerName === 'eric' && lowerPass === 'eric') ||
                     (lowerName === 'dana' && lowerPass === 'dana') ||
+                    (lowerName === 'steve' && lowerPass === 'steve') ||
                     ((lowerName === 'ohni' || lowerName === '阿甘') && (lowerPass === 'ohni' || lowerPass === '阿甘'))) {
-                    const adminName = (lowerName === 'eric') ? 'Eric' : ((lowerName === 'dana') ? 'Dana' : ((lowerName === 'lumi') ? 'Lumi' : '阿甘'));
+                    const adminName = (lowerName === 'eric') ? 'Eric' : ((lowerName === 'dana') ? 'Dana' : ((lowerName === 'steve') ? 'Steve' : ((lowerName === 'lumi') ? 'Lumi' : '阿甘')));
                     setAdmin(adminName);
                     closeGeneralLoginModal();
                     alert(`🎉 歡迎管理員 ${adminName} 登入！`);
@@ -7844,6 +7928,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else if (clean === 'dana') {
                         setAdmin('Dana');
                         alert('🎉 歡迎管理員 Dana 登入！已啟用出團與角色卡資料庫管理權限。');
+                    } else if (clean === 'steve') {
+                        setAdmin('Steve');
+                        alert('🎉 歡迎管理員 Steve 登入！已啟用出團與角色卡資料庫管理權限。');
                     } else if (clean === 'ohni' || clean === '阿甘') {
                         setAdmin('阿甘');
                         alert('🎉 歡迎管理員 阿甘 登入！已啟用出團與角色卡資料庫管理權限。');

@@ -6,7 +6,7 @@
     <title>🎄 SoulMine 組隊系統 🎅</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
-    <link rel="stylesheet" href="style.css?v=348">
+    <link rel="stylesheet" href="style.css?v=350">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Flatpickr CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -582,9 +582,9 @@
                         </div>
                     </div>
 
-                    <!-- Characters Scroll Area (多欄流式平鋪，一目瞭然) -->
-                    <div id="predraft-characters-container" style="flex: 1; overflow-y: auto; padding-right: 0.3rem;">
-                        <!-- Character card chips rendered dynamically via JS -->
+                    <!-- Characters Dual-Column Area (當天可出戰角色 + 所有角色) -->
+                    <div id="predraft-characters-container" style="flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden;">
+                        <!-- Rendered dynamically via JS -->
                     </div>
 
                     <!-- 手動新增角色卡入座 (Manual Custom Character Add) -->
@@ -1120,6 +1120,6 @@
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="app.js?v=348" defer></script>
+    <script src="app.js?v=350" defer></script>
 </body>
 </html>
